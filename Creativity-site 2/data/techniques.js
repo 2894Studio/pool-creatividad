@@ -1,4 +1,4 @@
-window.PHASES = [
+window.PHASES_ES = [
   {
     id: 'preparacion',
     index: '01',

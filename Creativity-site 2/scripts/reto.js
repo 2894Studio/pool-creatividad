@@ -2,11 +2,12 @@
    más una condición inesperada, con dos rodillos que paran uno tras otro. */
 (function () {
   const JOY = window.JOY || {};
+  const I18N = window.I18N || { t: (k) => k, pick: (es) => es };
 
   function init() {
     const stage = document.getElementById('reto-stage');
     if (!stage || !window.PHASES || !JOY.createPicker) return;
-    const challenges = window.CHALLENGES && window.CHALLENGES.length ? window.CHALLENGES : ['en 5 minutos'];
+    const challenges = window.CHALLENGES && window.CHALLENGES.length ? window.CHALLENGES : [I18N.pick('en 5 minutos', 'in 5 minutes')];
 
     // todas las técnicas en una sola lista, recordando de qué fase vienen
     const all = [];
@@ -19,10 +20,10 @@
 
     JOY.createPicker({
       controls, slot,
-      label: 'Dame un reto',
-      againLabel: 'Otro reto',
-      emptyTitle: '¿Listo para un reto?',
-      emptyText: 'Tira el dado: técnica + condición.',
+      label: I18N.t('retoButton'),
+      againLabel: I18N.t('retoPickerAgainLabel'),
+      emptyTitle: I18N.t('retoPickerEmptyTitle'),
+      emptyText: I18N.t('retoPickerEmptyText'),
       diceSize: 72,
       personality: {
         reelSpeed: 1.1,
@@ -37,8 +38,8 @@
         const c = Math.floor(Math.random() * challenges.length);
         return {
           reels: [
-            { label: 'Técnica', names: all.map((x) => x.t.name), index: i },
-            { label: 'Condición', names: challenges, index: c },
+            { label: I18N.t('reelLabelTechnique'), names: all.map((x) => x.t.name), index: i },
+            { label: I18N.t('reelLabelCondition'), names: challenges, index: c },
           ],
           data: { item: all[i], challenge: challenges[c], i },
         };
@@ -47,7 +48,7 @@
         return JOY.makeTechniqueNote(item.t, i, 'article', true, {
           top: '<span class="reto-note__tag">' + item.phase.index + ' · ' + item.phase.name + '</span>',
           afterHeader: '<p class="reto-note__challenge">…' + challenge + '</p>',
-          bottom: '<button class="reto-note__go" type="button" data-journey-go="' + item.phase.id + '">Ver su fase →</button>',
+          bottom: '<button class="reto-note__go" type="button" data-journey-go="' + item.phase.id + '">' + I18N.t('retoGoToPhase') + '</button>',
         });
       },
     });

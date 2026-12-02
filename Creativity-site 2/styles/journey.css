@@ -106,12 +106,35 @@ html.journey-live, html.journey-live body { height: 100%; overflow: hidden; over
 .sound-toggle svg { width: 18px; height: 18px; }
 .sound-toggle[aria-pressed="true"] { background: var(--color-accent); color: #fff; }
 
-/* ---------- link a LinkedIn, al lado del botón de sonido ---------- */
+/* ---------- botón de idioma (ES/EN), al lado del botón de sonido ---------- */
+.lang-toggle {
+  position: fixed;
+  top: 26px;
+  right: 74px; /* 22px del borde + 42px del botón de sonido + 10px de separación */
+  z-index: 95;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(11, 11, 13, 0.1);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 14px rgba(11, 11, 13, 0.08);
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.02em;
+}
+.lang-toggle:hover { background: var(--color-accent); color: #fff; }
+
+/* ---------- link a LinkedIn, al lado del botón de idioma ---------- */
 /* el propio logo ya es el círculo (sin contenedor extra), mismo tamaño que .sound-toggle */
 .linkedin-link {
   position: fixed;
   top: 26px;
-  right: 74px; /* 22px del borde + 42px del botón de sonido + 10px de separación */
+  right: 126px; /* 22px del borde + 42px de sonido + 42px de idioma + 2×10px de separación */
   z-index: 95;
   width: 42px;
   height: 42px;
@@ -252,7 +275,8 @@ html.journey-live, html.journey-live body { height: 100%; overflow: hidden; over
   .journey-dot { min-width: 20px; height: 32px; }
   .journey-dot.is-current { padding: 0 10px; }
   .sound-toggle { top: 14px; right: 12px; width: 38px; height: 38px; }
-  .linkedin-link { top: 14px; right: 58px; width: 38px; height: 38px; }
+  .lang-toggle { top: 14px; right: 58px; width: 38px; height: 38px; font-size: 0.72rem; }
+  .linkedin-link { top: 14px; right: 104px; width: 38px; height: 38px; }
   .scene-foot { justify-content: stretch; }
   .scene-foot .next-btn { width: 100%; }
 }

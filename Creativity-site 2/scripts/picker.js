@@ -13,6 +13,7 @@
    }) → { roll } */
 (function () {
   const JOY = (window.JOY = window.JOY || {});
+  const I18N = window.I18N || { t: (k) => k };
   const motionOK = () => (JOY.motionOK ? JOY.motionOK() : false);
   const rand = (min, max) => Math.random() * (max - min) + min;
 
@@ -33,7 +34,7 @@
       '<div class="technique-card__header"><h4>' + t.name + '</h4>' + sourceMarkup + '</div>' +
       (extra && extra.afterHeader ? extra.afterHeader : '') +
       '<p class="technique-card__desc">' + t.description + '</p>' +
-      '<p class="technique-card__exercise"><strong>Ejercicio:</strong> ' + t.exercise + '</p>' +
+      '<p class="technique-card__exercise"><strong>' + I18N.t('noteExercisePrefix') + '</strong> ' + t.exercise + '</p>' +
       '<span class="technique-card__duration">⏱ ' + t.duration + '</span>' +
       (extra && extra.bottom ? extra.bottom : '');
     return card;
@@ -58,22 +59,22 @@
     btn.type = 'button';
     btn.className = 'phase-card__shuffle';
     btn.setAttribute('data-magnetic', '0.25');
-    btn.setAttribute('data-cursor', '¡Tira!');
+    btn.setAttribute('data-cursor', I18N.t('cursorRoll'));
     const btnDice = JOY.makeDice ? JOY.makeDice(22) : null;
     if (btnDice) btn.appendChild(btnDice);
     const label = document.createElement('span');
     label.className = 'label';
-    label.textContent = o.label || 'Tirar el dado';
+    label.textContent = o.label || I18N.t('diceLabelRoll');
     btn.appendChild(label);
     o.controls.prepend(btn);
 
     const empty = document.createElement('button');
     empty.type = 'button';
     empty.className = 'technique-slot__empty';
-    empty.setAttribute('data-cursor', '¡Tira!');
+    empty.setAttribute('data-cursor', I18N.t('cursorRoll'));
     const bigDice = JOY.makeDice ? JOY.makeDice(o.diceSize || 46) : null;
     if (bigDice) empty.appendChild(bigDice);
-    empty.insertAdjacentHTML('beforeend', '<strong>' + (o.emptyTitle || '¿Qué te toca?') + '</strong><span>' + (o.emptyText || '') + '</span>');
+    empty.insertAdjacentHTML('beforeend', '<strong>' + (o.emptyTitle || I18N.t('pickerDefaultEmptyTitle')) + '</strong><span>' + (o.emptyText || '') + '</span>');
     o.slot.appendChild(empty);
 
     function land(result) {
@@ -95,7 +96,7 @@
     function roll() {
       if (rolling) return;
       const result = o.draw();
-      if (!rolled) { rolled = true; label.textContent = o.againLabel || 'Otra vez'; }
+      if (!rolled) { rolled = true; label.textContent = o.againLabel || I18N.t('pickerDefaultAgain'); }
       if (o.onRoll) o.onRoll();
       JOY.sfx('rattle');
       JOY.buzz(15);

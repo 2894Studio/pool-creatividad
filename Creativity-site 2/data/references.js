@@ -1,6 +1,6 @@
 /* accent: usado como color de fondo mientras la foto carga o si falla */
 /* platform: netflix | primevideo | youtube | vimeo — controla el badge de plataforma en la card */
-window.REFERENCES = [
+window.REFERENCES_ES = [
   {
     title: 'Virgil Abloh: "Insert Complicated Title Here"',
     category: 'Conferencia · YouTube',

@@ -10,6 +10,7 @@
   };
 
   const JOY = window.JOY || {};
+  const I18N = window.I18N || { t: (k) => k };
   const canDrag = () =>
     typeof gsap !== 'undefined' && typeof Draggable !== 'undefined' && !(JOY.reducedMotion && JOY.reducedMotion());
   const finePointer = () => (JOY.finePointer ? JOY.finePointer() : false);
@@ -22,7 +23,7 @@
     card.tabIndex = isClone ? -1 : 0;
     card.setAttribute('aria-label', ref.title + '. ' + ref.description);
     if (isClone) card.setAttribute('aria-hidden', 'true');
-    card.setAttribute('data-cursor', 'Ver ↗');
+    card.setAttribute('data-cursor', I18N.t('refCardCursor'));
     const logoSrc = PLATFORM_LOGOS[ref.platform];
     const platformBadge = '<img class="ref-card__platform ref-card__platform--' + ref.platform + '" src="' + logoSrc + '" alt="' + ref.platform + '" draggable="false" />';
     card.innerHTML =

@@ -4,6 +4,7 @@
    Expone helpers en window.JOY para el resto de scripts. */
 (function () {
   const JOY = (window.JOY = window.JOY || {});
+  const I18N = window.I18N || { t: (k) => k, pick: (es) => es };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const hasGsap = typeof gsap !== 'undefined';
@@ -197,11 +198,15 @@
   function initHeroHeadline() {
     const h1 = document.querySelector('[data-split="hero"]');
     if (!h1 || !window.HoverText) return null;
+    const lines = I18N.pick(
+      [['PIENSA', 'DISTINTO.'], ['CREA', 'SIN', 'BLOQUEOS.']],
+      [['THINK', 'DIFFERENT.'], ['CREATE', 'WITHOUT', 'BLOCKS.']]
+    );
     // el texto accesible queda en el h1; las letras visibles son aria-hidden
-    const said = h1.textContent.replace(/\s+/g, ' ').trim();
+    const said = lines.map((l) => l.join(' ')).join(' ');
     h1.innerHTML = '<span class="visually-hidden">' + said + '</span><span class="hero__hover"></span>';
     const ht = window.HoverText.mount(h1.querySelector('.hero__hover'), {
-      lines: [['PIENSA', 'DISTINTO.'], ['CREA', 'SIN', 'BLOQUEOS.']],
+      lines,
       lineClasses: [null, 'hero__headline-accent'],
     });
     if (!hasGsap || reduced.matches) return null;
@@ -538,7 +543,7 @@
       JOY.sfx('spark');
       const flash = document.createElement('div');
       flash.className = 'eureka-flash';
-      flash.innerHTML = '<span>💡 ¡Eureka!</span>';
+      flash.innerHTML = '<span>' + I18N.t('eurekaFlash') + '</span>';
       document.body.appendChild(flash);
       if (hasGsap) {
         gsap.timeline({ onComplete: () => flash.remove() })

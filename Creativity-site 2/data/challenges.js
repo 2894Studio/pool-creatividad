@@ -1,5 +1,5 @@
 /* Condiciones para el reto final: se combinan al azar con una técnica de cualquier fase. */
-window.CHALLENGES = [
+window.CHALLENGES_ES = [
   'en solo 5 minutos',
   'sin usar palabras',
   'como si tuvieras 8 años',

@@ -23,46 +23,47 @@
   <!-- etiqueta que sigue al cursor sobre elementos con data-cursor -->
   <div class="cursor-label" aria-hidden="true"></div>
 
-  <a href="#inicio" class="companies-badge-link" aria-label="Ir al inicio" data-cursor="Inicio">
+  <a href="#inicio" class="companies-badge-link" aria-label="Ir al inicio" data-i18n-aria-label="navHome" data-cursor="Inicio">
     <img class="companies-badge" src="assets/header/logos_companies.png" alt="Inditex · 2894" />
   </a>
 
-  <!-- cromo del recorrido: sonido y camino de fases (lo completa journey.js) -->
+  <!-- cromo del recorrido: sonido, idioma y camino de fases (lo completa journey.js) -->
   <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Activar sonido" hidden>
     <span class="sound-toggle__icon" aria-hidden="true"></span>
   </button>
-  <a class="linkedin-link" href="https://www.linkedin.com/company/2894-studio/" target="_blank" rel="noreferrer noopener" aria-label="LinkedIn de 2894 Studio" data-cursor="LinkedIn">
+  <button class="lang-toggle" type="button" aria-label="Switch to English"></button>
+  <a class="linkedin-link" href="https://www.linkedin.com/company/2894-studio/" target="_blank" rel="noreferrer noopener" aria-label="LinkedIn de 2894 Studio" data-i18n-aria-label="linkedinLabel" data-cursor="LinkedIn">
     <img src="assets/icons/linkedin.svg" alt="" aria-hidden="true">
   </a>
   <div class="journey-dock">
     <nav class="journey-nav" aria-label="Recorrido por las fases" hidden></nav>
-    <button class="pill-btn journey-dock__reto" type="button" data-journey-go="reto" data-magnetic data-cursor="¡Tira!">Dame un reto</button>
+    <button class="pill-btn journey-dock__reto" type="button" data-journey-go="reto" data-magnetic data-i18n="retoButton" data-i18n-cursor="cursorRoll" data-cursor="¡Tira!">Dame un reto</button>
   </div>
   <p id="journey-announce" class="visually-hidden" aria-live="polite"></p>
 
   <main id="journey" class="journey">
     <!-- 0 · Inicio: gotas líquidas de fondo -->
-    <section id="inicio" class="scene scene--inicio hero" data-label="Inicio" data-tone="light" aria-labelledby="inicio-title">
+    <section id="inicio" class="scene scene--inicio hero" data-label="Inicio" data-i18n-label="sceneLabelInicio" data-tone="light" aria-labelledby="inicio-title">
       <div class="hero__motif" aria-hidden="true">
         <span class="hero__circle hero__circle--1"></span>
         <span class="hero__circle hero__circle--2"></span>
         <span class="hero__circle hero__circle--3"></span>
       </div>
       <div class="hero__content scene__inner">
-        <p class="hero__eyebrow">Laboratorio de creatividad</p>
+        <p class="hero__eyebrow" data-i18n="heroEyebrow">Laboratorio de creatividad</p>
         <h1 id="inicio-title" class="hero__headline" data-split="hero" data-scene-title tabindex="-1">PIENSA DISTINTO. <span class="hero__headline-accent">CREA SIN BLOQUEOS.</span></h1>
-        <p class="hero__subline">Qué es idear bien y un recorrido por las 4 fases del pensamiento creativo de Graham Wallas. En cada una, tira el dado, prueba una técnica y sigue avanzando.</p>
+        <p class="hero__subline" data-i18n="heroSubline">Qué es idear bien y un recorrido por las 4 fases del pensamiento creativo de Graham Wallas. En cada una, tira el dado, prueba una técnica y sigue avanzando.</p>
         <!-- plan de ideación breve + prompt para LLM, armados con lógica local a partir de las técnicas del sitio (hero-plan.js). El resultado se muestra en la escena #plan: esta tarjeta no tiene alto fijo para hacer scroll, así que "Generar mi plan" navega a su propia escena. "Dame un reto" vive acá, junto a "Generar mi plan". -->
         <div class="hero-plan">
           <div class="hero-plan__field">
-            <textarea id="hero-plan-input" class="hero-plan__input" placeholder="Tu reto o tu idea, en una frase…" rows="2" aria-label="Cuéntame tu idea"></textarea>
-            <button type="button" class="hero-plan__send" aria-label="Generar mi plan" data-cursor="Generar" disabled>
+            <textarea id="hero-plan-input" class="hero-plan__input" placeholder="Tu reto o tu idea, en una frase…" data-i18n-placeholder="heroInputPlaceholder" rows="2" aria-label="Cuéntame tu idea" data-i18n-aria-label="heroInputAriaLabel"></textarea>
+            <button type="button" class="hero-plan__send" aria-label="Generar mi plan" data-i18n-aria-label="heroSendAriaLabel" data-i18n-cursor="cursorGenerate" data-cursor="Generar" disabled>
               <svg class="hero-plan__send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 19V5M5 12l7-7 7 7"/>
               </svg>
             </button>
           </div>
-          <button type="button" class="hero-plan__mic" aria-label="Dictar por voz" data-cursor="Hablar" hidden>
+          <button type="button" class="hero-plan__mic" aria-label="Dictar por voz" data-i18n-aria-label="heroMicAriaLabel" data-i18n-cursor="cursorSpeak" data-cursor="Hablar" hidden>
             <svg class="hero-plan__mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="9" y="2" width="6" height="12" rx="3"/>
               <path d="M5 11a7 7 0 0 0 14 0"/>
@@ -82,7 +83,7 @@
     </section>
 
     <!-- Antes de las fases · Fundamentos de la ideación (interacciones en ideacion.js) -->
-    <section id="ideacion" class="scene scene--ideacion" data-label="Ideación" data-tone="light" aria-labelledby="ideacion-title">
+    <section id="ideacion" class="scene scene--ideacion" data-label="Ideación" data-i18n-label="sceneLabelIdeacion" data-tone="light" aria-labelledby="ideacion-title">
       <div class="phase-ambient" aria-hidden="true">
         <div class="phase-grid"></div>
         <span class="soft-circle soft-circle--sky" style="left: 90%; top: 18%; width: clamp(220px, 30vw, 420px); height: clamp(220px, 30vw, 420px);"></span>
@@ -91,229 +92,229 @@
       <div class="scene__inner phase idea">
         <header class="phase__head">
           <div class="phase__lead">
-            <p class="phase__eyebrow">Antes de empezar <span class="phase__of">/ Fundamentos</span></p>
-            <h2 id="ideacion-title" class="phase__title idea__title" data-scene-title tabindex="-1">Idear no es hacer <span>brainstorming.</span></h2>
+            <p class="phase__eyebrow"><span data-i18n="ideacionEyebrow">Antes de empezar</span> <span class="phase__of" data-i18n="ideacionEyebrowOf">/ Fundamentos</span></p>
+            <h2 id="ideacion-title" class="phase__title idea__title" data-scene-title tabindex="-1" data-i18n-html="ideacionTitle">Idear no es hacer <span>brainstorming.</span></h2>
           </div>
           <div class="phase__intro">
-            <p class="phase__desc">La ideación es el proceso de generar, desarrollar, evaluar y comunicar ideas nuevas. Innovar no es lo mismo que idear, e idear no es lo mismo que hacer brainstorming: se trata de gestionar el flujo de ideas con criterios claros, iteración y el método adecuado para cada reto.</p>
+            <p class="phase__desc" data-i18n="ideacionDesc">La ideación es el proceso de generar, desarrollar, evaluar y comunicar ideas nuevas. Innovar no es lo mismo que idear, e idear no es lo mismo que hacer brainstorming: se trata de gestionar el flujo de ideas con criterios claros, iteración y el método adecuado para cada reto.</p>
           </div>
         </header>
 
         <!-- el equilibrio formal / informal -->
         <article class="idea-card idea-balance">
-          <p class="idea-card__kicker">El equilibrio</p>
-          <h3 class="idea-card__title">Ni demasiado formal, ni demasiado informal.</h3>
+          <p class="idea-card__kicker" data-i18n="balanceKicker">El equilibrio</p>
+          <h3 class="idea-card__title" data-i18n="balanceTitle">Ni demasiado formal, ni demasiado informal.</h3>
           <!-- curva de calidad en trama de puntos: alta en el centro, baja en los extremos -->
           <div class="idea-balance__chart" aria-hidden="true"><canvas></canvas></div>
           <label class="idea-balance__slider">
-            <span class="visually-hidden">Cómo de formal es el proceso</span>
+            <span class="visually-hidden" data-i18n="balanceSliderHidden">Cómo de formal es el proceso</span>
             <input type="range" min="0" max="100" value="12" step="1" data-journey-ignore aria-valuetext="Muy formal" />
           </label>
-          <div class="idea-balance__ends" aria-hidden="true"><span>Formal</span><span>Informal</span></div>
+          <div class="idea-balance__ends" aria-hidden="true"><span data-i18n="balanceEndFormal">Formal</span><span data-i18n="balanceEndInformal">Informal</span></div>
           <div class="idea-balance__meters">
-            <div class="idea-meter"><span class="idea-meter__label">Creatividad</span><span class="idea-meter__bar"><i data-meter="creative"></i></span></div>
-            <div class="idea-meter"><span class="idea-meter__label">Viabilidad</span><span class="idea-meter__bar"><i data-meter="viable"></i></span></div>
+            <div class="idea-meter"><span class="idea-meter__label" data-i18n="meterCreative">Creatividad</span><span class="idea-meter__bar"><i data-meter="creative"></i></span></div>
+            <div class="idea-meter"><span class="idea-meter__label" data-i18n="meterViable">Viabilidad</span><span class="idea-meter__bar"><i data-meter="viable"></i></span></div>
           </div>
           <p class="idea-balance__verdict" aria-live="polite"><strong>Demasiado formal.</strong> Las ideas son viables, pero poco creativas.</p>
         </article>
 
         <!-- métrica de éxito: calidad = única ∩ viable ∩ encaja -->
         <article class="idea-card idea-quality">
-          <p class="idea-card__kicker">Métrica de éxito</p>
-          <h3 class="idea-card__title">Una idea de calidad es las tres cosas a la vez.</h3>
-          <div class="idea-venn" role="group" aria-label="Las tres condiciones de una idea de calidad">
-            <button type="button" class="idea-venn__set idea-venn__set--1" data-venn="unique" data-cursor="Única"><span>Única</span></button>
-            <button type="button" class="idea-venn__set idea-venn__set--2" data-venn="viable" data-cursor="Viable"><span>Viable</span></button>
-            <button type="button" class="idea-venn__set idea-venn__set--3" data-venn="fit" data-cursor="Encaja"><span>Encaja con el negocio</span></button>
-            <button type="button" class="idea-venn__core" data-venn="core" data-cursor="Calidad">Calidad</button>
+          <p class="idea-card__kicker" data-i18n="qualityKicker">Métrica de éxito</p>
+          <h3 class="idea-card__title" data-i18n="qualityTitle">Una idea de calidad es las tres cosas a la vez.</h3>
+          <div class="idea-venn" role="group" aria-label="Las tres condiciones de una idea de calidad" data-i18n-aria-label="vennGroupLabel">
+            <button type="button" class="idea-venn__set idea-venn__set--1" data-venn="unique" data-cursor="Única" data-i18n-cursor="vennUnique"><span data-i18n="vennUnique">Única</span></button>
+            <button type="button" class="idea-venn__set idea-venn__set--2" data-venn="viable" data-cursor="Viable" data-i18n-cursor="vennViable"><span data-i18n="vennViable">Viable</span></button>
+            <button type="button" class="idea-venn__set idea-venn__set--3" data-venn="fit" data-cursor="Encaja" data-i18n-cursor="vennFit"><span data-i18n="vennFit">Encaja con el negocio</span></button>
+            <button type="button" class="idea-venn__core" data-venn="core" data-cursor="Calidad" data-i18n-cursor="vennCore" data-i18n="vennCore">Calidad</button>
           </div>
-          <p class="idea-venn__note" aria-live="polite">Solo en la intersección exacta de las tres hay una idea de calidad.</p>
+          <p class="idea-venn__note" aria-live="polite" data-i18n-html="vennNoteCore">Solo en la intersección exacta de las tres hay una idea de calidad.</p>
         </article>
 
         <!-- dónde vive la ideación -->
         <article class="idea-card idea-where">
           <div class="idea-where__diamond">
-            <svg viewBox="0 0 240 90" role="img" aria-label="Doble Diamante: Descubrir, Definir, Desarrollar y Entregar. La ideación vive en Desarrollar.">
+            <svg viewBox="0 0 240 90" role="img" aria-label="Doble Diamante: Descubrir, Definir, Desarrollar y Entregar. La ideación vive en Desarrollar." data-i18n-aria-label="ddAriaLabel">
               <path class="dd-line" d="M4 45 L60 6 L116 45 L60 84 Z"></path>
               <path class="dd-line" d="M124 45 L180 6 L236 45 L180 84 Z"></path>
               <path class="dd-fill" d="M124 45 L180 6 L180 84 Z"></path>
-              <text x="32" y="49">Descubrir</text><text x="88" y="49">Definir</text>
-              <text class="dd-key" x="156" y="49">Desarrollar</text><text x="208" y="49">Entregar</text>
+              <text x="32" y="49" data-i18n="ddDiscover">Descubrir</text><text x="88" y="49" data-i18n="ddDefine">Definir</text>
+              <text class="dd-key" x="156" y="49" data-i18n="ddDevelop">Desarrollar</text><text x="208" y="49" data-i18n="ddDeliver">Entregar</text>
             </svg>
           </div>
-          <p class="idea-where__text"><strong>Dónde vive.</strong> En la fase <em>Develop</em> (Desarrollar) del Doble Diamante: abrir muchas soluciones antes de cerrar en una.</p>
+          <p class="idea-where__text" data-i18n-html="whereText"><strong>Dónde vive.</strong> En la fase <em>Develop</em> (Desarrollar) del Doble Diamante: abrir muchas soluciones antes de cerrar en una.</p>
         </article>
         <article class="idea-card idea-models">
           <div class="idea-models__stat"><span class="idea-models__num" data-count="25">25</span><span class="idea-models__plus">+</span></div>
-          <p class="idea-models__text">modelos de innovación en más de 60 años (Design Thinking, Creative Problem Solving…). <strong>Todos comparten una fase ineludible: la generación de ideas.</strong></p>
+          <p class="idea-models__text" data-i18n-html="modelsText">modelos de innovación en más de 60 años (Design Thinking, Creative Problem Solving…). <strong>Todos comparten una fase ineludible: la generación de ideas.</strong></p>
         </article>
 
         <!-- gestión de ideas: cinco pasos -->
         <section class="idea-flow" aria-labelledby="idea-flow-title">
           <div class="idea-flow__head">
-            <p class="idea-card__kicker">Gestión de ideas</p>
-            <h3 id="idea-flow-title" class="idea-card__title">Cinco pasos, no solo uno.</h3>
+            <p class="idea-card__kicker" data-i18n="flowKicker">Gestión de ideas</p>
+            <h3 id="idea-flow-title" class="idea-card__title" data-i18n="flowTitle">Cinco pasos, no solo uno.</h3>
           </div>
           <ol class="idea-flow__steps">
-            <li class="idea-step"><span class="idea-step__num">01</span><span class="idea-step__name">Planificación</span><span class="idea-step__text">Define el reto, el equipo, los estímulos y los criterios de evaluación.</span></li>
-            <li class="idea-step is-key"><span class="idea-step__num">02</span><span class="idea-step__name">Generación</span><span class="idea-step__text">Muchas ideas y variadas: aquí entran las técnicas de este recorrido.</span></li>
-            <li class="idea-step"><span class="idea-step__num">03</span><span class="idea-step__name">Desarrollo y mejora</span><span class="idea-step__text">Construye sobre las ideas: combínalas, itéralas, dales forma.</span></li>
-            <li class="idea-step"><span class="idea-step__num">04</span><span class="idea-step__name">Evaluación</span><span class="idea-step__text">Contrasta cada idea con los criterios: ¿única, viable, encaja?</span></li>
-            <li class="idea-step"><span class="idea-step__num">05</span><span class="idea-step__name">Selección</span><span class="idea-step__text">Elige las que pasan a prototipo.</span></li>
+            <li class="idea-step"><span class="idea-step__num">01</span><span class="idea-step__name" data-i18n="step1Name">Planificación</span><span class="idea-step__text" data-i18n="step1Text">Define el reto, el equipo, los estímulos y los criterios de evaluación.</span></li>
+            <li class="idea-step is-key"><span class="idea-step__num">02</span><span class="idea-step__name" data-i18n="step2Name">Generación</span><span class="idea-step__text" data-i18n="step2Text">Muchas ideas y variadas: aquí entran las técnicas de este recorrido.</span></li>
+            <li class="idea-step"><span class="idea-step__num">03</span><span class="idea-step__name" data-i18n="step3Name">Desarrollo y mejora</span><span class="idea-step__text" data-i18n="step3Text">Construye sobre las ideas: combínalas, itéralas, dales forma.</span></li>
+            <li class="idea-step"><span class="idea-step__num">04</span><span class="idea-step__name" data-i18n="step4Name">Evaluación</span><span class="idea-step__text" data-i18n="step4Text">Contrasta cada idea con los criterios: ¿única, viable, encaja?</span></li>
+            <li class="idea-step"><span class="idea-step__num">05</span><span class="idea-step__name" data-i18n="step5Name">Selección</span><span class="idea-step__text" data-i18n="step5Text">Elige las que pasan a prototipo.</span></li>
           </ol>
         </section>
 
         <!-- buenas prácticas: se pueden marcar -->
-        <section class="idea-rules" aria-label="Buenas prácticas">
+        <section class="idea-rules" aria-label="Buenas prácticas" data-i18n-aria-label="rulesAriaLabel">
           <article class="idea-card idea-list idea-list--do">
-            <p class="idea-card__kicker">Para idear bien</p>
+            <p class="idea-card__kicker" data-i18n="doKicker">Para idear bien</p>
             <ul>
-              <li><button type="button" aria-pressed="false">Trabaja de forma iterativa.</button></li>
-              <li><button type="button" aria-pressed="false">Diseña plantillas visuales para cada reto.</button></li>
-              <li><button type="button" aria-pressed="false">Busca calidad por encima de volumen.</button></li>
-              <li><button type="button" aria-pressed="false">Fija los criterios de evaluación desde el inicio.</button></li>
-              <li><button type="button" aria-pressed="false">Usa estímulos con fundamento: insights y datos reales.</button></li>
-              <li><button type="button" aria-pressed="false">Habla un vocabulario común.</button></li>
+              <li><button type="button" aria-pressed="false" data-i18n="do1">Trabaja de forma iterativa.</button></li>
+              <li><button type="button" aria-pressed="false" data-i18n="do2">Diseña plantillas visuales para cada reto.</button></li>
+              <li><button type="button" aria-pressed="false" data-i18n="do3">Busca calidad por encima de volumen.</button></li>
+              <li><button type="button" aria-pressed="false" data-i18n="do4">Fija los criterios de evaluación desde el inicio.</button></li>
+              <li><button type="button" aria-pressed="false" data-i18n="do5">Usa estímulos con fundamento: insights y datos reales.</button></li>
+              <li><button type="button" aria-pressed="false" data-i18n="do6">Habla un vocabulario común.</button></li>
             </ul>
           </article>
           <article class="idea-card idea-list idea-list--gold">
-            <p class="idea-card__kicker">Reglas de oro</p>
+            <p class="idea-card__kicker" data-i18n="goldKicker">Reglas de oro</p>
             <ol>
-              <li>Construye siempre sobre las ideas de los demás.</li>
-              <li>Basa las soluciones en datos reales.</li>
+              <li data-i18n="gold1">Construye siempre sobre las ideas de los demás.</li>
+              <li data-i18n="gold2">Basa las soluciones en datos reales.</li>
             </ol>
           </article>
           <article class="idea-card idea-list idea-list--avoid">
-            <p class="idea-card__kicker">Evita</p>
+            <p class="idea-card__kicker" data-i18n="avoidKicker">Evita</p>
             <ul>
-              <li><button type="button" aria-pressed="false">Enamorarte de tus propias ideas.</button></li>
-              <li><button type="button" aria-pressed="false">Quedarte en la primera idea que surge.</button></li>
-              <li><button type="button" aria-pressed="false">Criticar las aportaciones del resto.</button></li>
+              <li><button type="button" aria-pressed="false" data-i18n="avoid1">Enamorarte de tus propias ideas.</button></li>
+              <li><button type="button" aria-pressed="false" data-i18n="avoid2">Quedarte en la primera idea que surge.</button></li>
+              <li><button type="button" aria-pressed="false" data-i18n="avoid3">Criticar las aportaciones del resto.</button></li>
             </ul>
           </article>
           <article class="idea-card idea-list idea-list--avoid">
-            <p class="idea-card__kicker">Por qué fallan las sesiones</p>
+            <p class="idea-card__kicker" data-i18n="failKicker">Por qué fallan las sesiones</p>
             <ul>
-              <li><button type="button" aria-pressed="false">Prácticas demasiado informales.</button></li>
-              <li><button type="button" aria-pressed="false">Depender del brainstorming grupal clásico.</button></li>
-              <li><button type="button" aria-pressed="false">No tener criterios de evaluación.</button></li>
-              <li><button type="button" aria-pressed="false">No reconocer el rol del facilitador.</button></li>
+              <li><button type="button" aria-pressed="false" data-i18n="fail1">Prácticas demasiado informales.</button></li>
+              <li><button type="button" aria-pressed="false" data-i18n="fail2">Depender del brainstorming grupal clásico.</button></li>
+              <li><button type="button" aria-pressed="false" data-i18n="fail3">No tener criterios de evaluación.</button></li>
+              <li><button type="button" aria-pressed="false" data-i18n="fail4">No reconocer el rol del facilitador.</button></li>
             </ul>
           </article>
         </section>
 
         <footer class="phase__foot">
-          <span class="phase__foot-label">Siguiente · 01 Preparación</span>
-          <button class="pill-btn" type="button" data-journey-next>Empezar las fases <span aria-hidden="true">→</span></button>
+          <span class="phase__foot-label" data-i18n="ideacionFootLabel">Siguiente · 01 Preparación</span>
+          <button class="pill-btn" type="button" data-journey-next data-i18n-html="ideacionFootBtn">Empezar las fases <span aria-hidden="true">→</span></button>
         </footer>
       </div>
     </section>
 
     <!-- 1–4 · Fases (las rellena phases.js desde data/techniques.js) -->
-    <section id="preparacion" class="scene scene--phase scene--preparacion" data-phase="preparacion" data-label="Preparación" data-tone="light" aria-label="Fase 1: Preparación"></section>
-    <section id="incubacion" class="scene scene--phase scene--incubacion" data-phase="incubacion" data-label="Incubación" data-tone="light" aria-label="Fase 2: Incubación"></section>
-    <section id="iluminacion" class="scene scene--phase scene--iluminacion" data-phase="iluminacion" data-label="Iluminación" data-tone="light" aria-label="Fase 3: Iluminación"></section>
-    <section id="implementacion" class="scene scene--phase scene--implementacion" data-phase="implementacion" data-label="Implementación" data-tone="light" aria-label="Fase 4: Implementación"></section>
+    <section id="preparacion" class="scene scene--phase scene--preparacion" data-phase="preparacion" data-label="Preparación" data-i18n-label="sceneLabelPreparacion" data-tone="light" aria-label="Fase 1: Preparación" data-i18n-aria-label="ariaPhase1"></section>
+    <section id="incubacion" class="scene scene--phase scene--incubacion" data-phase="incubacion" data-label="Incubación" data-i18n-label="sceneLabelIncubacion" data-tone="light" aria-label="Fase 2: Incubación" data-i18n-aria-label="ariaPhase2"></section>
+    <section id="iluminacion" class="scene scene--phase scene--iluminacion" data-phase="iluminacion" data-label="Iluminación" data-i18n-label="sceneLabelIluminacion" data-tone="light" aria-label="Fase 3: Iluminación" data-i18n-aria-label="ariaPhase3"></section>
+    <section id="implementacion" class="scene scene--phase scene--implementacion" data-phase="implementacion" data-label="Implementación" data-i18n-label="sceneLabelImplementacion" data-tone="light" aria-label="Fase 4: Implementación" data-i18n-aria-label="ariaPhase4"></section>
 
     <!-- 5 · Referencias: estantería arrastrable -->
-    <section id="referencias" class="scene scene--referencias references" data-label="Referencias" data-tone="light" aria-labelledby="references-title">
+    <section id="referencias" class="scene scene--referencias references" data-label="Referencias" data-i18n-label="sceneLabelReferencias" data-tone="light" aria-labelledby="references-title">
       <div class="scene__inner references__inner">
         <div class="references__head">
           <div>
-            <p class="scene-eyebrow">Para seguir inspirándote</p>
-            <h2 id="references-title" data-split="section" data-scene-title tabindex="-1">Referencias que inspiran</h2>
-            <p class="references__intro">Historias reales sobre proceso creativo, disciplina y oficio. Arrastra la estantería o deja que elija por ti.</p>
+            <p class="scene-eyebrow" data-i18n="refEyebrow">Para seguir inspirándote</p>
+            <h2 id="references-title" data-split="section" data-scene-title tabindex="-1" data-i18n="refTitle">Referencias que inspiran</h2>
+            <p class="references__intro" data-i18n="refIntro">Historias reales sobre proceso creativo, disciplina y oficio. Arrastra la estantería o deja que elija por ti.</p>
           </div>
-          <button id="carousel-surprise" class="surprise-btn" type="button" data-magnetic="0.25">Sorpréndeme</button>
+          <button id="carousel-surprise" class="surprise-btn" type="button" data-magnetic="0.25" data-i18n="refSurpriseBtn">Sorpréndeme</button>
         </div>
-        <div class="carousel" role="region" aria-label="Carrusel de referencias">
-          <button id="carousel-prev" class="carousel__arrow" type="button" aria-label="Referencia anterior" data-magnetic>‹</button>
+        <div class="carousel" role="region" aria-label="Carrusel de referencias" data-i18n-aria-label="refCarouselAriaLabel">
+          <button id="carousel-prev" class="carousel__arrow" type="button" aria-label="Referencia anterior" data-i18n-aria-label="refPrevAriaLabel" data-magnetic>‹</button>
           <div id="carousel-track" class="carousel__track" tabindex="0" data-journey-ignore>
             <div id="carousel-strip" class="carousel__strip"></div>
           </div>
-          <button id="carousel-next" class="carousel__arrow" type="button" aria-label="Referencia siguiente" data-magnetic>›</button>
+          <button id="carousel-next" class="carousel__arrow" type="button" aria-label="Referencia siguiente" data-i18n-aria-label="refNextAriaLabel" data-magnetic>›</button>
         </div>
         <div class="scene-foot">
-          <button class="next-btn" type="button" data-journey-next>Último paso: dame un reto <span aria-hidden="true">→</span></button>
+          <button class="next-btn" type="button" data-journey-next data-i18n-html="refFootBtn">Último paso: dame un reto <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </section>
 
     <!-- 6 · Final: reto aleatorio -->
-    <section id="reto" class="scene scene--reto" data-label="Reto" data-tone="light" aria-labelledby="reto-title">
+    <section id="reto" class="scene scene--reto" data-label="Reto" data-i18n-label="sceneLabelReto" data-tone="light" aria-labelledby="reto-title">
       <div class="phase-ambient" aria-hidden="true">
         <span class="soft-circle soft-circle--sky" style="left: 88%; top: 26%; width: clamp(220px, 30vw, 400px); height: clamp(220px, 30vw, 400px);"></span>
         <span class="soft-circle soft-circle--cobalt" style="left: 10%; top: 78%; width: clamp(180px, 22vw, 280px); height: clamp(180px, 22vw, 280px);"></span>
       </div>
       <div class="scene__inner reto">
-        <p class="scene-eyebrow">Fin del recorrido</p>
-        <h2 id="reto-title" class="reto__title" data-split="section" data-scene-title tabindex="-1">¿Te animas? <span>Dame un reto.</span></h2>
-        <p class="reto__intro">Una técnica al azar de cualquier fase, con una condición inesperada. Hazla hoy.</p>
+        <p class="scene-eyebrow" data-i18n="retoEyebrow">Fin del recorrido</p>
+        <h2 id="reto-title" class="reto__title" data-split="section" data-scene-title tabindex="-1" data-i18n-html="retoTitle">¿Te animas? <span>Dame un reto.</span></h2>
+        <p class="reto__intro" data-i18n="retoIntro">Una técnica al azar de cualquier fase, con una condición inesperada. Hazla hoy.</p>
         <div id="reto-stage" class="reto__stage"></div>
 
         <!-- retos de clase: cada técnica abre su ficha en su fase -->
         <div class="reto-class">
           <article class="reto-brief">
-            <span class="reto-note__tag">Reto de clase</span>
-            <h3 class="reto-brief__title">La sobredependencia de los adolescentes hacia la inteligencia artificial.</h3>
-            <p class="reto-brief__text">Diseña, ejecuta y evalúa soluciones con una de estas técnicas:</p>
+            <span class="reto-note__tag" data-i18n="retoClassTag">Reto de clase</span>
+            <h3 class="reto-brief__title" data-i18n="retoClassTitle">La sobredependencia de los adolescentes hacia la inteligencia artificial.</h3>
+            <p class="reto-brief__text" data-i18n="retoClassText">Diseña, ejecuta y evalúa soluciones con una de estas técnicas:</p>
             <div class="reto-brief__chips">
-              <button type="button" class="chip-btn" data-open-technique="iluminacion:nominal">Grupo Nominal</button>
+              <button type="button" class="chip-btn" data-open-technique="iluminacion:nominal" data-i18n="chipNominal">Grupo Nominal</button>
               <button type="button" class="chip-btn" data-open-technique="iluminacion:brainwriting">6-3-5</button>
-              <button type="button" class="chip-btn" data-open-technique="iluminacion:hats">Seis Sombreros</button>
+              <button type="button" class="chip-btn" data-open-technique="iluminacion:hats" data-i18n="chipHats">Seis Sombreros</button>
               <button type="button" class="chip-btn" data-open-technique="iluminacion:scamperVariations">SCAMPER</button>
             </div>
           </article>
           <article class="reto-brief">
-            <span class="reto-note__tag">Práctica final</span>
-            <h3 class="reto-brief__title">Un Design Sprint parcial para mejorar una app que ya existe.</h3>
-            <p class="reto-brief__text">Por ejemplo: optimizar las negociaciones en Wallapop o mejorar el onboarding de Velada.</p>
+            <span class="reto-note__tag" data-i18n="retoFinalTag">Práctica final</span>
+            <h3 class="reto-brief__title" data-i18n="retoFinalTitle">Un Design Sprint parcial para mejorar una app que ya existe.</h3>
+            <p class="reto-brief__text" data-i18n="retoFinalText">Por ejemplo: optimizar las negociaciones en Wallapop o mejorar el onboarding de Velada.</p>
             <div class="reto-brief__chips">
               <button type="button" class="chip-btn" data-open-technique="preparacion:lightningDemos">Lightning Demos</button>
               <button type="button" class="chip-btn" data-open-technique="iluminacion:crazy8">Crazy 8s</button>
-              <button type="button" class="chip-btn" data-open-technique="implementacion:sprint">Prototipo rápido</button>
-              <button type="button" class="chip-btn chip-btn--ghost" data-journey-go="ideacion">Evalúa: ¿única, viable, encaja?</button>
+              <button type="button" class="chip-btn" data-open-technique="implementacion:sprint" data-i18n="chipRapidPrototype">Prototipo rápido</button>
+              <button type="button" class="chip-btn chip-btn--ghost" data-journey-go="ideacion" data-i18n="retoEvaluateChip">Evalúa: ¿única, viable, encaja?</button>
             </div>
           </article>
         </div>
         <div class="reto__foot">
-          <button class="link-btn" type="button" data-journey-go="inicio"><span aria-hidden="true">↺</span> Volver a empezar</button>
+          <button class="link-btn" type="button" data-journey-go="inicio" data-i18n-html="retoBackBtn"><span aria-hidden="true">↺</span> Volver a empezar</button>
         </div>
-        <p class="reto__credit">Hecho para inspirar al equipo. Intelligent tools. Human imagination.</p>
+        <p class="reto__credit" data-i18n="retoCredit">Hecho para inspirar al equipo. Intelligent tools. Human imagination.</p>
       </div>
     </section>
 
     <!-- Resultado de "Generar mi plan" (hero-plan.js): escena propia para que el contenido pueda crecer y scrollear; el logo fijo siempre vuelve a #inicio. -->
-    <section id="plan" class="scene scene--plan" data-label="Tu plan" data-tone="light" aria-labelledby="plan-title">
+    <section id="plan" class="scene scene--plan" data-label="Tu plan" data-i18n-label="sceneLabelPlan" data-tone="light" aria-labelledby="plan-title">
       <div class="phase-ambient" aria-hidden="true">
         <span class="soft-circle soft-circle--sky" style="left: 88%; top: 14%; width: clamp(200px, 28vw, 380px); height: clamp(200px, 28vw, 380px);"></span>
         <span class="soft-circle soft-circle--cobalt" style="left: 6%; top: 82%; width: clamp(160px, 20vw, 280px); height: clamp(160px, 20vw, 280px);"></span>
       </div>
       <div class="scene__inner hero-plan-scene">
-        <p class="scene-eyebrow">Tu plan</p>
-        <h2 id="plan-title" class="phase__title" data-split="section" data-scene-title tabindex="-1">Un punto de partida <span>para tu idea.</span></h2>
+        <p class="scene-eyebrow" data-i18n="planEyebrow">Tu plan</p>
+        <h2 id="plan-title" class="phase__title" data-split="section" data-scene-title tabindex="-1" data-i18n-html="planTitle">Un punto de partida <span>para tu idea.</span></h2>
         <p class="hero-plan-scene__idea" id="hero-plan-idea"></p>
 
-        <div class="hero-plan__tabs" role="tablist" aria-label="Resultado">
-          <button type="button" class="hero-plan__tab is-active" data-tab="plan" role="tab" aria-selected="true" id="tab-plan" aria-controls="tabpanel-plan">Plan</button>
-          <button type="button" class="hero-plan__tab" data-tab="ideas" role="tab" aria-selected="false" tabindex="-1" id="tab-ideas" aria-controls="tabpanel-ideas">Ideas rápidas</button>
+        <div class="hero-plan__tabs" role="tablist" aria-label="Resultado" data-i18n-aria-label="tabsAriaLabel">
+          <button type="button" class="hero-plan__tab is-active" data-tab="plan" role="tab" aria-selected="true" id="tab-plan" aria-controls="tabpanel-plan" data-i18n="tabPlan">Plan</button>
+          <button type="button" class="hero-plan__tab" data-tab="ideas" role="tab" aria-selected="false" tabindex="-1" id="tab-ideas" aria-controls="tabpanel-ideas" data-i18n="tabIdeas">Ideas rápidas</button>
         </div>
 
         <div class="hero-plan__tabpanel" data-tabpanel="plan" id="tabpanel-plan" role="tabpanel" aria-labelledby="tab-plan">
           <ol class="hero-plan__steps"></ol>
           <div class="hero-plan__plan-actions">
-            <button type="button" class="hero-plan__copy-all" aria-label="Copiar plan completo" title="Copiar plan completo">
+            <button type="button" class="hero-plan__copy-all" aria-label="Copiar plan completo" data-i18n-aria-label="copyPlanAriaLabel" title="Copiar plan completo" data-i18n-title="copyPlanAriaLabel">
               <span class="hero-plan__step-copy-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13V5.5C4.5 4.67157 5.17157 4 6 4H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
               <span class="hero-plan__step-check"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5L8 14L15.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span>Copiar plan</span>
+              <span data-i18n="copyPlanBtnText">Copiar plan</span>
             </button>
           </div>
           <div class="hero-plan__prompt">
-            <span class="hero-plan__prompt-label">Prompt para tu LLM</span>
+            <span class="hero-plan__prompt-label" data-i18n="promptLabel">Prompt para tu LLM</span>
             <textarea class="hero-plan__result" readonly rows="8"></textarea>
             <div class="hero-plan__row">
-              <button type="button" class="pill-btn hero-plan__copy">Copiar prompt</button>
-              <p class="hero-plan__hint" aria-live="polite" hidden>Copiado ✓</p>
+              <button type="button" class="pill-btn hero-plan__copy" data-i18n="btnCopyPrompt">Copiar prompt</button>
+              <p class="hero-plan__hint" aria-live="polite" hidden data-i18n="copiedHint">Copiado ✓</p>
             </div>
           </div>
         </div>
@@ -323,7 +324,7 @@
         </div>
 
         <div class="scene-foot">
-          <button class="link-btn" type="button" data-journey-go="inicio"><span aria-hidden="true">↺</span> Volver al inicio</button>
+          <button class="link-btn" type="button" data-journey-go="inicio" data-i18n-html="planBackBtn"><span aria-hidden="true">↺</span> Volver al inicio</button>
         </div>
       </div>
     </section>
@@ -334,17 +335,20 @@
   <div class="tech-modal" hidden>
     <div class="tech-modal__backdrop" data-tech-modal-close></div>
     <div class="tech-modal__panel" role="dialog" aria-modal="true" aria-labelledby="tech-modal-name">
-      <button type="button" class="tech-modal__close" data-tech-modal-close aria-label="Cerrar">
+      <button type="button" class="tech-modal__close" data-tech-modal-close aria-label="Cerrar" data-i18n-aria-label="modalCloseAriaLabel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18"/>
         </svg>
       </button>
       <div class="tech-detail tech-modal__detail"></div>
       <div class="tech-modal__foot">
-        <button type="button" class="link-btn" data-tech-modal-close><span aria-hidden="true">↺</span> Volver al plan</button>
+        <button type="button" class="link-btn" data-tech-modal-close data-i18n-html="modalBackLink"><span aria-hidden="true">↺</span> Volver al plan</button>
       </div>
     </div>
   </div>
+
+  <!-- idioma: primero que todo, para que window.I18N y los datos ES/EN estén listos antes de que el resto arme el DOM -->
+  <script src="scripts/i18n.js"></script>
 
   <!-- librerías de motion (GSAP y todos sus plugins son gratuitos desde 3.13) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -353,9 +357,13 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
+  <script src="data/strings.js"></script>
   <script src="data/techniques.js?v=r23"></script>
+  <script src="data/techniques.en.js?v=r23"></script>
   <script src="data/references.js"></script>
+  <script src="data/references.en.js"></script>
   <script src="data/challenges.js"></script>
+  <script src="data/challenges.en.js"></script>
   <script src="scripts/sound.js?v=r13"></script>
   <script src="scripts/hover-text.js?v=r13"></script>
   <script src="scripts/liquid.js?v=r25"></script>

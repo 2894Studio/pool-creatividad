@@ -3,6 +3,7 @@
    Expone JOY.sfx(nombre) y JOY.buzz(patrón). */
 (function () {
   const JOY = (window.JOY = window.JOY || {});
+  const I18N = window.I18N || { t: (k) => k };
   const AC = window.AudioContext || window.webkitAudioContext;
   const KEY = 'lab-creatividad-sound';
 
@@ -108,8 +109,8 @@
       // el mismo interruptor silencia el piano de las letras del titular
       if (window.HoverText) window.HoverText.setMuted(!enabled);
       btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
-      btn.setAttribute('aria-label', enabled ? 'Silenciar sonido' : 'Activar sonido');
-      btn.setAttribute('data-cursor', enabled ? 'Sonido: sí' : 'Sonido: no');
+      btn.setAttribute('aria-label', enabled ? I18N.t('soundOffAriaLabel') : I18N.t('soundOnAriaLabel'));
+      btn.setAttribute('data-cursor', enabled ? I18N.t('soundCursorOn') : I18N.t('soundCursorOff'));
       icon.innerHTML = enabled ? ICON_ON : ICON_OFF;
     };
     sync();

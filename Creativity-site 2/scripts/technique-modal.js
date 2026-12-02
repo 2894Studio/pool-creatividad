@@ -8,6 +8,7 @@
    plan" es sencillamente cerrarlo. */
 (function () {
   const JOY = window.JOY || {};
+  const I18N = window.I18N || { t: (k) => k };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   function init() {
@@ -29,14 +30,14 @@
         (t.artCaption ? '<figcaption class="tech-detail__caption">' + esc(t.artCaption) + '</figcaption>' : '') +
         '</figure>' +
         '<div class="tech-detail__body">' +
-        '<p class="tech-detail__kicker">Técnica · ' + esc(phase.name) + '</p>' +
+        '<p class="tech-detail__kicker">' + I18N.t('modalKickerPrefix') + ' ' + esc(phase.name) + '</p>' +
         '<h3 class="tech-detail__name" id="tech-modal-name" tabindex="-1">' + esc(t.name) + '</h3>' +
         '<p class="tech-detail__desc">' + esc(t.description) + '</p>' +
         '<div class="tech-stats">' +
-        '<div class="tech-stat tech-stat--wide"><span class="tech-stat__label">Ejercicio</span><p class="tech-stat__value">' + esc(t.exercise) + '</p></div>' +
-        '<div class="tech-stat"><span class="tech-stat__label">Duración</span><span class="tech-stat__value tech-stat__value--big">' + esc(t.duration) + '</span></div>' +
-        '<div class="tech-stat"><span class="tech-stat__label">Fuente</span>' + source + '</div>' +
-        (t.insight ? '<div class="tech-stat tech-stat--wide tech-stat--insight"><span class="tech-stat__label">Por qué funciona</span><p class="tech-stat__value">' + esc(t.insight) + '</p></div>' : '') +
+        '<div class="tech-stat tech-stat--wide"><span class="tech-stat__label">' + I18N.t('labelExercise') + '</span><p class="tech-stat__value">' + esc(t.exercise) + '</p></div>' +
+        '<div class="tech-stat"><span class="tech-stat__label">' + I18N.t('labelDuration') + '</span><span class="tech-stat__value tech-stat__value--big">' + esc(t.duration) + '</span></div>' +
+        '<div class="tech-stat"><span class="tech-stat__label">' + I18N.t('labelSource') + '</span>' + source + '</div>' +
+        (t.insight ? '<div class="tech-stat tech-stat--wide tech-stat--insight"><span class="tech-stat__label">' + I18N.t('labelInsight') + '</span><p class="tech-stat__value">' + esc(t.insight) + '</p></div>' : '') +
         '</div>' +
         '</div>';
       if (JOY.dotArt) {

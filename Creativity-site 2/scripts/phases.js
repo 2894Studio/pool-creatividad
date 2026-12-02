@@ -6,6 +6,7 @@
    un dado que las recorre como una ruleta y la ficha de la técnica elegida. */
 (function () {
   const JOY = window.JOY || {};
+  const I18N = window.I18N || { t: (k) => k };
   const motionOK = () => (JOY.motionOK ? JOY.motionOK() : false);
   const rand = (min, max) => Math.random() * (max - min) + min;
   const hasConfetti = () => typeof confetti === 'function' && !(JOY.reducedMotion && JOY.reducedMotion());
@@ -215,7 +216,7 @@
       '<header class="phase__head">' +
       '<div class="phase__lead">' +
       '<p class="phase__eyebrow"><span class="phase__steps" aria-hidden="true">' + steps + '</span>' +
-      'Fase ' + phase.index + ' <span class="phase__of">/ ' + pad(all.length) + '</span></p>' +
+      I18N.t('phasePrefix') + ' ' + phase.index + ' <span class="phase__of">/ ' + pad(all.length) + '</span></p>' +
       '<h2 class="phase__title" data-scene-title tabindex="-1">' + phase.name + '.</h2>' +
       '</div>' +
       '<div class="phase__intro">' +
@@ -223,16 +224,16 @@
       '<div class="phase__controls"></div>' +
       '</div>' +
       '</header>' +
-      '<ol class="tech-grid" aria-label="Técnicas de ' + phase.name + '"></ol>' +
+      '<ol class="tech-grid" aria-label="' + I18N.t('techGridAriaLabelPrefix') + ' ' + phase.name + '"></ol>' +
       '<div class="tech-detail" aria-live="polite">' +
-      '<p class="tech-detail__hint">Tira el dado o elige una técnica para ver su ejercicio.</p>' +
+      '<p class="tech-detail__hint">' + I18N.t('techDetailHint') + '</p>' +
       '</div>' +
       '<footer class="phase__foot">' +
       '<span class="phase__foot-label">' +
-      (nextPhase ? 'Siguiente · ' + nextPhase.index + ' ' + nextPhase.name : 'Siguiente · Referencias') +
+      I18N.t('nextLabelPrefix') + ' ' + (nextPhase ? nextPhase.index + ' ' + nextPhase.name : I18N.t('footNextReferencias')) +
       '</span>' +
       '<button class="pill-btn" type="button" data-journey-next>' +
-      (nextPhase ? 'Siguiente fase' : 'Ver referencias') +
+      (nextPhase ? I18N.t('btnNextPhase') : I18N.t('btnSeeReferences')) +
       ' <span aria-hidden="true">→</span></button>' +
       '</footer>' +
       '</div>';
@@ -250,7 +251,7 @@
       b.type = 'button';
       b.className = 'tech-tile';
       b.setAttribute('aria-pressed', 'false');
-      b.setAttribute('data-cursor', 'Ver técnica');
+      b.setAttribute('data-cursor', I18N.t('cursorSeeTechnique'));
       b.innerHTML =
         '<span class="tech-tile__art" aria-hidden="true"><canvas></canvas></span>' +
         '<span class="tech-tile__num">' + pad(idx + 1) + '</span>' +
@@ -292,21 +293,21 @@
         (t.artCaption ? '<figcaption class="tech-detail__caption">' + esc(t.artCaption) + '</figcaption>' : '') +
         '</figure>' +
         '<div class="tech-detail__body">' +
-        '<p class="tech-detail__kicker">' + (fromDice ? '<span class="tech-detail__badge">Te tocó</span>' : '') + 'Técnica ' + pad(idx + 1) + ' de ' + pad(n) + '</p>' +
+        '<p class="tech-detail__kicker">' + (fromDice ? '<span class="tech-detail__badge">' + I18N.t('techDetailBadgeLucky') + '</span>' : '') + I18N.t('techDetailKickerPrefix') + ' ' + pad(idx + 1) + ' ' + I18N.t('wordOf') + ' ' + pad(n) + '</p>' +
         '<h3 class="tech-detail__name">' + esc(t.name) + '</h3>' +
         '<p class="tech-detail__desc">' + esc(t.description) + '</p>' +
         '<div class="tech-stats">' +
-        '<div class="tech-stat tech-stat--wide"><span class="tech-stat__label">Ejercicio</span><p class="tech-stat__value">' + esc(t.exercise) + '</p></div>' +
-        '<div class="tech-stat"><span class="tech-stat__label">Duración</span><span class="tech-stat__value tech-stat__value--big">' + esc(t.duration) + '</span></div>' +
-        '<div class="tech-stat"><span class="tech-stat__label">Fuente</span>' + source + '</div>' +
-        (t.insight ? '<div class="tech-stat tech-stat--wide tech-stat--insight"><span class="tech-stat__label">Por qué funciona</span><p class="tech-stat__value">' + esc(t.insight) + '</p></div>' : '') +
+        '<div class="tech-stat tech-stat--wide"><span class="tech-stat__label">' + I18N.t('labelExercise') + '</span><p class="tech-stat__value">' + esc(t.exercise) + '</p></div>' +
+        '<div class="tech-stat"><span class="tech-stat__label">' + I18N.t('labelDuration') + '</span><span class="tech-stat__value tech-stat__value--big">' + esc(t.duration) + '</span></div>' +
+        '<div class="tech-stat"><span class="tech-stat__label">' + I18N.t('labelSource') + '</span>' + source + '</div>' +
+        (t.insight ? '<div class="tech-stat tech-stat--wide tech-stat--insight"><span class="tech-stat__label">' + I18N.t('labelInsight') + '</span><p class="tech-stat__value">' + esc(t.insight) + '</p></div>' : '') +
         '</div>' +
         (t.llmPrompt ?
           '<div class="tech-prompt">' +
-          '<span class="tech-prompt__label">Prompt para tu LLM</span>' +
+          '<span class="tech-prompt__label">' + I18N.t('promptLabel') + '</span>' +
           '<div class="tech-prompt__field">' +
-          '<textarea class="tech-prompt__input" placeholder="Escribe o dicta tu idea o problema..." rows="2"></textarea>' +
-          '<button type="button" class="tech-prompt__mic" aria-label="Dictar por voz" data-cursor="Hablar" hidden>' +
+          '<textarea class="tech-prompt__input" placeholder="' + I18N.t('promptPlaceholder') + '" rows="2"></textarea>' +
+          '<button type="button" class="tech-prompt__mic" aria-label="' + I18N.t('heroMicAriaLabel') + '" data-cursor="' + I18N.t('cursorSpeak') + '" hidden>' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
           '<rect x="9" y="2" width="6" height="12" rx="3"/>' +
           '<path d="M5 11a7 7 0 0 0 14 0"/>' +
@@ -315,13 +316,13 @@
           '</button>' +
           '</div>' +
           '<div class="tech-prompt__row">' +
-          '<button type="button" class="pill-btn tech-prompt__generate">Generar prompt</button>' +
+          '<button type="button" class="pill-btn tech-prompt__generate">' + I18N.t('btnGeneratePrompt') + '</button>' +
           '</div>' +
           '<div class="tech-prompt__output" hidden>' +
           '<textarea class="tech-prompt__result" readonly rows="4"></textarea>' +
           '<div class="tech-prompt__row">' +
-          '<button type="button" class="pill-btn tech-prompt__copy">Copiar prompt</button>' +
-          '<p class="tech-prompt__hint" aria-live="polite" hidden>Copiado ✓</p>' +
+          '<button type="button" class="pill-btn tech-prompt__copy">' + I18N.t('btnCopyPrompt') + '</button>' +
+          '<p class="tech-prompt__hint" aria-live="polite" hidden>' + I18N.t('copiedHint') + '</p>' +
           '</div>' +
           '</div>' +
           '</div>'
@@ -342,7 +343,7 @@
         if (SpeechRecognition) {
           micBtn.hidden = false;
           const recognition = new SpeechRecognition();
-          recognition.lang = 'es-ES';
+          recognition.lang = I18N.t('speechLang');
           recognition.interimResults = false;
           recognition.maxAlternatives = 1;
           recognition.addEventListener('result', (e) => {
@@ -363,7 +364,7 @@
         }
 
         generateBtn.addEventListener('click', () => {
-          const idea = input.value.trim() || '[tu idea]';
+          const idea = input.value.trim() || I18N.t('placeholderNoIdea');
           result.value = t.llmPrompt.replace('{{idea}}', idea);
           output.hidden = false;
           hint.hidden = true;
@@ -423,11 +424,11 @@
     diceBtn.type = 'button';
     diceBtn.className = 'dice-btn';
     diceBtn.setAttribute('data-magnetic', '0.25');
-    diceBtn.setAttribute('data-cursor', '¡Tira!');
+    diceBtn.setAttribute('data-cursor', I18N.t('cursorRoll'));
     const dice = JOY.makeDice ? JOY.makeDice(22) : null;
     if (dice) diceBtn.appendChild(dice);
     const diceLabel = document.createElement('span');
-    diceLabel.textContent = 'Tirar el dado';
+    diceLabel.textContent = I18N.t('diceLabelRoll');
     diceBtn.appendChild(diceLabel);
     controls.appendChild(diceBtn);
 
@@ -438,7 +439,7 @@
       JOY.sfx('rattle');
       JOY.buzz(15);
       if (dice && JOY.rollDice) JOY.rollDice(dice, 0.8 * speed);
-      diceLabel.textContent = 'Otra técnica';
+      diceLabel.textContent = I18N.t('diceLabelAgain');
       if (!motionOK()) { select(p, true); return; }
 
       rolling = true;

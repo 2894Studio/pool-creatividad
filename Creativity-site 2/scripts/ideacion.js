@@ -8,6 +8,7 @@
    · Buenas prácticas: se pueden marcar (hazlo) o tachar (evita). */
 (function () {
   const JOY = window.JOY || {};
+  const I18N = window.I18N || { t: (k) => k };
   const motionOK = () => (JOY.motionOK ? JOY.motionOK() : false);
   const sfx = (n) => { if (JOY.sfx) JOY.sfx(n); };
 
@@ -84,9 +85,9 @@
     }
 
     const TEXTS = {
-      formal: ['Demasiado formal.', 'Las ideas son viables, pero poco creativas.', 'Muy formal'],
-      balance: ['En equilibrio.', 'Novedad, viabilidad y ajuste al negocio: aquí nacen las mejores ideas.', 'En equilibrio'],
-      informal: ['Demasiado informal.', 'Las ideas son muy creativas, pero imposibles de ejecutar.', 'Muy informal'],
+      formal: [I18N.t('balanceFormalTitle'), I18N.t('balanceFormalText'), I18N.t('balanceFormalValueText')],
+      balance: [I18N.t('balanceBalanceTitle'), I18N.t('balanceBalanceText'), I18N.t('balanceBalanceValueText')],
+      informal: [I18N.t('balanceInformalTitle'), I18N.t('balanceInformalText'), I18N.t('balanceInformalValueText')],
     };
 
     function update(fromUser) {
@@ -109,7 +110,7 @@
     }
 
     input.addEventListener('input', () => update(true));
-    input.setAttribute('data-cursor', 'Arrastra');
+    input.setAttribute('data-cursor', I18N.t('cursorDrag'));
     if ('ResizeObserver' in window) {
       new ResizeObserver(() => { if (resize()) draw(input.value / 100); }).observe(canvas);
     }
@@ -118,10 +119,10 @@
 
   /* ---------------- la idea de calidad ---------------- */
   const VENN = {
-    unique: '<strong>Única.</strong> Aporta novedad: no es más de lo mismo.',
-    viable: '<strong>Viable.</strong> Se puede hacer con los recursos, la tecnología y el tiempo que hay.',
-    fit: '<strong>Encaja con el negocio.</strong> Responde a la estrategia y a los objetivos de la empresa.',
-    core: 'Solo en la intersección exacta de las tres hay una idea de calidad.',
+    unique: I18N.t('vennNoteUnique'),
+    viable: I18N.t('vennNoteViable'),
+    fit: I18N.t('vennNoteFit'),
+    core: I18N.t('vennNoteCore'),
   };
 
   function initVenn(card) {

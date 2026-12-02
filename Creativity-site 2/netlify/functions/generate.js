@@ -27,7 +27,7 @@ const PlanSchema = z.object({
   incubacion: PHASE_STEP,
   iluminacion: PHASE_STEP,
   implementacion: PHASE_STEP,
-  llmPrompt: z.string().describe('Prompt en español, de tú, listo para pegar en un chat con un LLM y seguir la ideación fase por fase.'),
+  llmPrompt: z.string().describe('Prompt listo para pegar en un chat con un LLM y seguir la ideación fase por fase, en el mismo idioma que el resto de la respuesta.'),
 });
 
 const QuickIdea = z.object({
@@ -40,7 +40,7 @@ const GenerateSchema = z.object({
   ideas: z.array(QuickIdea).min(4).max(6).describe('Entre 4 y 6 ideas rápidas, variadas entre sí (ángulos distintos: público, formato, restricción, escala), concretas y accionables, nada genérico.'),
 });
 
-const SYSTEM_PROMPT =
+const SYSTEM_PROMPT_ES =
   'Eres un facilitador de ideación creativa. Para el reto o idea que te da el usuario, generás dos cosas:\n\n' +
   '1. Un plan de ideación en las 4 fases del modelo de Graham Wallas (Preparación, Incubación, Iluminación, ' +
   'Implementación): una técnica concreta por fase (puede ser una técnica conocida o una variación tuya) y una ' +
@@ -52,6 +52,18 @@ const SYSTEM_PROMPT =
   'intercambiables entre sí.\n\n' +
   'Escribe todo en español, de tú (no de vos).';
 
+const SYSTEM_PROMPT_EN =
+  'You are a creative ideation facilitator. For the challenge or idea the user gives you, you generate two things:\n\n' +
+  '1. An ideation plan across the 4 phases of Graham Wallas\'s model (Preparation, Incubation, Illumination, ' +
+  'Implementation): a concrete technique per phase (it can be a known technique or your own variation) and a ' +
+  'short, specific action for that phase, as it would actually apply to that particular idea, not a generic ' +
+  'recommendation. Also a prompt long enough to guide a full phase-by-phase conversation, ready for the user to ' +
+  'copy and paste into a chat with an LLM.\n\n' +
+  '2. Between 4 and 6 quick ideas: concrete variations of the idea, each from a different angle (it can vary ' +
+  'the audience, the format, a deliberate constraint, the scale, or the business model). No generic or ' +
+  'interchangeable ideas.\n\n' +
+  'Write everything in English.';
+
 const client = new Anthropic();
 
 exports.handler = async (event) => {
@@ -59,9 +71,11 @@ exports.handler = async (event) => {
     return { statusCode: 405, body: JSON.stringify({ error: 'method_not_allowed' }) };
   }
 
-  let idea;
+  let idea, lang;
   try {
-    idea = JSON.parse(event.body || '{}').idea;
+    const body = JSON.parse(event.body || '{}');
+    idea = body.idea;
+    lang = body.lang === 'en' ? 'en' : 'es';
   } catch (e) {
     return { statusCode: 400, body: JSON.stringify({ error: 'invalid_json' }) };
   }
@@ -75,7 +89,7 @@ exports.handler = async (event) => {
       model: 'claude-opus-5-5',
       max_tokens: 4096,
       output_config: { effort: 'low', format: zodOutputFormat(GenerateSchema) },
-      system: SYSTEM_PROMPT,
+      system: lang === 'en' ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_ES,
       messages: [{ role: 'user', content: idea }],
     });
 

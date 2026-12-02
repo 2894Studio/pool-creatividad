@@ -8,6 +8,7 @@
    Eventos en document: 'journey:change' con detail { from, to, dir }. */
 (function () {
   const JOY = window.JOY || {};
+  const I18N = window.I18N || { t: (k) => k };
   const motionOK = () => (JOY.motionOK ? JOY.motionOK() : false);
   const hasGsap = typeof gsap !== 'undefined';
 
@@ -51,9 +52,9 @@
     if (!navEl) return;
     navEl.hidden = false;
     navEl.innerHTML =
-      '<button class="journey-nav__arrow" type="button" data-journey-prev aria-label="Escena anterior">‹</button>' +
+      '<button class="journey-nav__arrow" type="button" data-journey-prev aria-label="' + I18N.t('navPrevAriaLabel') + '">‹</button>' +
       '<ol class="journey-nav__path"></ol>' +
-      '<button class="journey-nav__arrow" type="button" data-journey-next aria-label="Escena siguiente">›</button>';
+      '<button class="journey-nav__arrow" type="button" data-journey-next aria-label="' + I18N.t('navNextAriaLabel') + '">›</button>';
     const path = navEl.querySelector('.journey-nav__path');
     dots = scenes.map((s, i) => {
       const li = document.createElement('li');
@@ -61,7 +62,7 @@
       b.type = 'button';
       b.className = 'journey-dot';
       b.dataset.journeyGo = s.id;
-      b.setAttribute('aria-label', 'Ir a ' + labelFor(i));
+      b.setAttribute('aria-label', I18N.t('navGoToPrefix') + ' ' + labelFor(i));
       b.innerHTML =
         '<span class="journey-dot__icon" aria-hidden="true">' + (s.dataset.icon || '') + '</span>' +
         '<span class="journey-dot__label" aria-hidden="true">' + labelFor(i) + '</span>';
@@ -89,7 +90,7 @@
     if (badge) badge.classList.toggle('is-scrolled', current > 0);
 
     const announce = document.getElementById('journey-announce');
-    if (announce) announce.textContent = 'Paso ' + (current + 1) + ' de ' + scenes.length + ': ' + labelFor(current);
+    if (announce) announce.textContent = I18N.t('announceStep') + ' ' + (current + 1) + ' ' + I18N.t('announceOf') + ' ' + scenes.length + ': ' + labelFor(current);
   }
 
   function setSceneState(s, active) {

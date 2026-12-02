@@ -1,6 +1,6 @@
 /* Palabras de las burbujas del inicio y preguntas que aparecen al combinar dos.
    Añade o cambia libremente: cada burbuja toma una palabra al azar que no esté en pantalla. */
-window.IDEAS = {
+window.IDEAS_ES = {
   words: [
     'café', 'bicicleta', 'silencio', 'museo', 'lluvia', 'mapa', 'receta', 'podcast',
     'jardín', 'tren', 'espejo', 'abuela', 'videojuego', 'biblioteca', 'mercado', 'luz',

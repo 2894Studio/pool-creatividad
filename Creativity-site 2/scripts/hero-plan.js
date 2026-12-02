@@ -9,19 +9,21 @@
    No reemplaza a "Empezar el viaje" ni a "Dame un reto": es un complemento
    que vive solo en el inicio. */
 (function () {
+  const I18N = window.I18N || { t: (k) => k, pick: (es) => es, lang: 'es' };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // una técnica de arranque por fase: corta, sin materiales especiales, representativa de la fase
+  // (por "art", no por nombre: así funciona igual sea cual sea el idioma del catálogo)
   const QUICK_PICKS = {
-    preparacion: '"¿Cómo podríamos...?"',
-    incubacion: 'Paseo creativo',
-    iluminacion: 'Brainstorming clásico',
-    implementacion: 'Design Sprint / prototipado rápido',
+    preparacion: 'hmw',
+    incubacion: 'walk',
+    iluminacion: 'brainstorm',
+    implementacion: 'sprint',
   };
 
   function findTechnique(phase) {
-    const name = QUICK_PICKS[phase.id];
-    return name && phase.techniques.find((t) => t.name === name);
+    const art = QUICK_PICKS[phase.id];
+    return art && phase.techniques.find((t) => t.art === art);
   }
 
   // matchea el nombre de técnica que aparece en el plan (local, siempre exacto;
@@ -44,6 +46,13 @@
     const steps = picks.map((p, i) =>
       (i + 1) + '. ' + p.phase.name + ' — "' + p.technique.name + '": ' + p.technique.exercise
     ).join('\n');
+    if (I18N.lang === 'en') {
+      return 'Act as a facilitator for a 4-phase ideation process (Preparation, Incubation, ' +
+        'Illumination, Implementation), based on Graham Wallas\'s model. My challenge or idea is: ' + idea + '.\n\n' +
+        'Guide me phase by phase, one at a time, starting with Preparation. In each phase, start from this ' +
+        'technique and then dig deeper with me by asking questions before moving to the next one:\n\n' + steps +
+        '\n\nWhen closing each phase, summarize in one sentence the idea or decision we landed on.';
+    }
     return 'Actúa como facilitador de un proceso de ideación en 4 fases (Preparación, Incubación, ' +
       'Iluminación, Implementación), basado en el modelo de Graham Wallas. Mi reto o idea es: ' + idea + '.\n\n' +
       'Guíame fase por fase, una a la vez, empezando por Preparación. En cada fase, parte de esta técnica ' +
@@ -58,11 +67,19 @@
       if (!s) return '';
       return phase.index + ' ' + phase.name + ' — ' + s.technique + '\n' + s.exercise;
     }).filter(Boolean).join('\n\n');
-    return 'Tu idea: «' + idea + '»\n\n' + steps;
+    return I18N.t('planIdeaLinePrefix') + ' «' + idea + '»\n\n' + steps;
   }
 
   // prompt para una sola fase (botón de copiar por tarjeta): mismo tono que buildPrompt, pero acotado a esa fase
   function buildPhasePrompt(idea, phase, step) {
+    if (I18N.lang === 'en') {
+      return 'Act as a facilitator for the ' + phase.name + ' phase within a 4-phase ideation process ' +
+        '(Preparation, Incubation, Illumination, Implementation), based on Graham Wallas\'s model. ' +
+        'My challenge or idea is: ' + idea + '.\n\n' +
+        'For this phase, start from this technique: "' + step.technique + '": ' + step.exercise + '\n\n' +
+        'Guide me step by step through just this phase, asking me questions before giving me conclusions, and ' +
+        'when closing it, summarize in one sentence the idea or decision we landed on.';
+    }
     return 'Actúa como facilitador de la fase de ' + phase.name + ' dentro de un proceso de ideación en 4 fases ' +
       '(Preparación, Incubación, Iluminación, Implementación), basado en el modelo de Graham Wallas. ' +
       'Mi reto o idea es: ' + idea + '.\n\n' +
@@ -73,6 +90,12 @@
 
   // prompt para profundizar una idea rápida concreta con un LLM (botón de copiar por tarjeta)
   function buildQuickIdeaPrompt(idea, quickIdea) {
+    if (I18N.lang === 'en') {
+      return 'I want to explore this specific idea: "' + quickIdea.title + '" — ' + quickIdea.pitch + '\n\n' +
+        'My starting challenge or idea was: ' + idea + '.\n\n' +
+        'Help me develop it: ask me questions to refine it, tell me how I\'d test it quickly (in a day or a ' +
+        'week), and what would make it different from the obvious choice.';
+    }
     return 'Quiero explorar esta idea concreta: "' + quickIdea.title + '" — ' + quickIdea.pitch + '\n\n' +
       'Mi reto o idea de partida era: ' + idea + '.\n\n' +
       'Ayúdame a desarrollarla: hazme preguntas para afinarla, dime cómo la probaría rápido (en un día o ' +
@@ -91,10 +114,10 @@
   const ICON_SPARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="hli-stroke" pathLength="100" d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle class="hli-stroke" pathLength="100" cx="12" cy="12" r="3"/></svg>';
 
   const LOADING_MESSAGES = [
-    { text: 'Leyendo tu idea…', icon: ICON_READ },
-    { text: 'Cruzando técnicas de ideación…', icon: ICON_CROSS },
-    { text: 'Buscando ángulos distintos…', icon: ICON_COMPASS },
-    { text: 'Afinando las ideas…', icon: ICON_SPARK },
+    { text: I18N.t('loadingRead'), icon: ICON_READ },
+    { text: I18N.t('loadingCross'), icon: ICON_CROSS },
+    { text: I18N.t('loadingCompass'), icon: ICON_COMPASS },
+    { text: I18N.t('loadingSpark'), icon: ICON_SPARK },
   ];
 
   /* dictado por voz con microinteracción: mientras escucha, las barras del botón
@@ -108,7 +131,7 @@
 
     const bars = Array.from(micBtn.querySelectorAll('.hero-plan__mic-wave i'));
     const recognition = new SpeechRecognition();
-    recognition.lang = 'es-ES';
+    recognition.lang = I18N.t('speechLang');
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
 
@@ -183,7 +206,7 @@
     const res = await fetch('/.netlify/functions/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ idea }),
+      body: JSON.stringify({ idea, lang: I18N.lang }),
     });
     if (!res.ok) throw new Error('generate function respondió ' + res.status);
     const data = await res.json();
@@ -271,7 +294,7 @@
     function renderPlan(idea, plan) {
       currentIdea = idea;
       currentPlan = plan;
-      ideaLine.textContent = 'Tu idea: «' + idea + '»';
+      ideaLine.textContent = I18N.t('planIdeaLinePrefix') + ' «' + idea + '»';
       steps.innerHTML = window.PHASES.map((phase) => {
         const s = plan[phase.id];
         if (!s) return '';
@@ -280,7 +303,7 @@
           ? '<button type="button" class="hero-plan__tech-link" data-open-technique-modal="' + phase.id + ':' + esc(match.art) + '">' + esc(s.technique) + '</button>'
           : esc(s.technique);
         return '<li><div class="hero-plan__step-head"><span class="hero-plan__phase">' + phase.index + ' ' + esc(phase.name) + '</span>' +
-          '<button type="button" class="hero-plan__step-copy" data-phase="' + esc(phase.id) + '" aria-label="Copiar prompt de esta fase" title="Copiar prompt de esta fase">' +
+          '<button type="button" class="hero-plan__step-copy" data-phase="' + esc(phase.id) + '" aria-label="' + I18N.t('stepCopyAriaLabel') + '" title="' + I18N.t('stepCopyAriaLabel') + '">' +
           '<span class="hero-plan__step-copy-icon">' + COPY_ICON + '</span><span class="hero-plan__step-check">' + CHECK_ICON + '</span></button></div>' +
           '<strong>' + techniqueHtml + '</strong>' +
           '<span class="hero-plan__exercise">' + esc(s.exercise) + '</span></li>';
@@ -311,8 +334,8 @@
       ideasList.innerHTML = '';
       const wrap = document.createElement('li');
       wrap.className = 'hero-plan__ideas-error';
-      wrap.innerHTML = '<p>No pudimos generar ideas rápidas ahora mismo.</p>' +
-        '<button type="button" class="pill-btn hero-plan__ideas-retry">Reintentar</button>';
+      wrap.innerHTML = '<p>' + I18N.t('ideasErrorText') + '</p>' +
+        '<button type="button" class="pill-btn hero-plan__ideas-retry">' + I18N.t('ideasRetryBtn') + '</button>';
       ideasList.appendChild(wrap);
     }
 
@@ -321,7 +344,7 @@
       currentIdeas = ideas;
       ideasList.innerHTML = ideas.map((quickIdea, i) =>
         '<li><div class="hero-plan__idea-head"><strong>' + esc(quickIdea.title) + '</strong>' +
-        '<button type="button" class="hero-plan__idea-copy" data-idea-index="' + i + '" aria-label="Copiar prompt de esta idea" title="Copiar prompt de esta idea">' +
+        '<button type="button" class="hero-plan__idea-copy" data-idea-index="' + i + '" aria-label="' + I18N.t('ideaCopyAriaLabel') + '" title="' + I18N.t('ideaCopyAriaLabel') + '">' +
         '<span class="hero-plan__step-copy-icon">' + COPY_ICON + '</span><span class="hero-plan__step-check">' + CHECK_ICON + '</span></button></div>' +
         '<span class="hero-plan__idea-pitch">' + esc(quickIdea.pitch) + '</span></li>'
       ).join('');
@@ -332,7 +355,7 @@
       const retryBtn = e.target.closest('.hero-plan__ideas-retry');
       if (retryBtn) {
         retryBtn.disabled = true;
-        retryBtn.textContent = 'Generando…';
+        retryBtn.textContent = I18N.t('ideasGenerating');
         fetchGenerated(currentIdea).then(
           (data) => renderIdeas(currentIdea, data.ideas), // reintento acotado a esta pestaña: no toca el plan ya mostrado
           () => renderIdeasError()
