@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Break the Block — promo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Creativity-site 2/styles/tokens.css">
+<style>
+  /* Composición determinista: nada anima por CSS; todo lo mueve window.renderAt(t) */
+  html, body { margin: 0; background: var(--color-cloud-white); }
+  body { font-family: var(--font-family); color: var(--color-ink-black); -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1080px; height: var(--H, 1080px); overflow: hidden; background: var(--color-cloud-white); }
+  .panel { position: absolute; inset: 0; opacity: 0; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); }
+
+  /* muro de ladrillos (el gesto del hero del sitio) */
+  #wall { position: absolute; inset: 0; }
+  .brick { position: absolute; }
+  .brick i { position: absolute; inset: 3px; background: var(--color-deep-cobalt); border-radius: 5px; }
+  #hook { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: #fff; font-weight: 700; font-size: 140px; letter-spacing: -0.03em; line-height: 1; }
+  #hook small { display: block; margin-top: 28px; font-size: 40px; font-weight: 400; letter-spacing: 0; opacity: .85; }
+
+  /* titular revelado */
+  #head { padding: 0 72px; display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { font-size: 30px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-text-muted); font-weight: 500; margin-bottom: 36px; }
+  .hl { font-weight: 700; font-size: var(--hl, 140px); line-height: .98; letter-spacing: -0.035em; text-transform: uppercase; }
+  .hl .l { display: block; overflow: hidden; }
+  .hl .l span { display: block; }
+  .hl .acc { color: var(--color-deep-cobalt); }
+
+  /* paneles con captura del sitio */
+  .cap { position: absolute; left: 72px; right: 72px; top: 76px; }
+  .cap h2 { margin: 0; font-weight: 700; font-size: 92px; letter-spacing: -0.035em; line-height: 1; }
+  .cap h2 em { font-style: normal; color: var(--color-deep-cobalt); }
+  .cap p { margin: 22px 0 0; font-size: 38px; line-height: 1.25; color: var(--color-text-muted); font-weight: 400; max-width: 860px; }
+  .card { position: absolute; left: 60px; width: 960px; aspect-ratio: 1280 / 660; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px rgba(10,70,255,.18), 0 2px 0 rgba(11,11,13,.04); border: 1px solid var(--color-soft-gray); }
+  .card img { position: absolute; left: 0; width: 100%; top: -10.606%; display: block; }
+  .chips { position: absolute; display: flex; gap: 14px; }
+  .chip { font-weight: 700; font-size: 34px; padding: 12px 26px; border-radius: 12px; border: 2px solid var(--color-soft-gray); background: #fff; color: var(--color-ink-black); }
+  .chip.on { background: var(--color-deep-cobalt); border-color: var(--color-deep-cobalt); color: #fff; }
+
+  /* cierre (el único panel cobalt) */
+  #end { background: var(--color-deep-cobalt); color: #fff; padding: 0 72px; }
+  #end .mark { position: absolute; left: 72px; top: 72px; font-weight: 700; font-size: 64px; letter-spacing: -0.03em; }
+  #end .big { position: absolute; left: 72px; right: 72px; top: 250px; font-weight: 700; font-size: 176px; line-height: .94; letter-spacing: -0.045em; }
+  #end .sub { position: absolute; left: 72px; right: 72px; top: 650px; max-width: 860px; line-height: 1.3; font-size: 40px; font-weight: 400; opacity: .92; }
+  #end .tag { position: absolute; left: 72px; bottom: 72px; font-size: 34px; font-weight: 500; opacity: .85; }
+  #end .cta { position: absolute; right: 72px; bottom: 156px; font-weight: 700; font-size: 52px; letter-spacing: -0.02em; }
+  #end .url { position: absolute; right: 72px; bottom: 72px; font-size: 34px; font-weight: 500; opacity: .9; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" style="left:-160px; top:-120px; width:520px; height:520px; background: rgba(125,183,255,.35);"></div>
+  <div class="blob" style="right:-200px; bottom:-160px; width:620px; height:620px; background: rgba(10,70,255,.14);"></div>
+
+  <div id="head" class="panel"></div>
+  <div id="wall"></div>
+  <div id="hook"></div>
+
+  <div id="p-dice" class="panel"></div>
+  <div id="p-plan" class="panel"></div>
+  <div id="p-reto" class="panel"></div>
+  <div id="end" class="panel"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+(function () {
+  const q = new URLSearchParams(location.search);
+  const LANG = q.get('lang') === 'en' ? 'en' : 'es';
+  const FMT = q.get('fmt') === '4x5' ? '4x5' : '1x1';
+  const URLTXT = q.get('url') || '';
+  const W = 1080, H = FMT === '4x5' ? 1350 : 1080;
+  const FPS = 30;
+  document.documentElement.lang = LANG;
+  document.documentElement.style.setProperty('--H', H + 'px');
+  document.getElementById('stage').style.setProperty('--hl', (LANG === 'en' ? 128 : 150) + 'px');
+
+  const T = {
+    es: {
+      hook: '¿Bloqueado?', hookSub: 'A todos nos pasa.',
+      eyebrow: 'Laboratorio de creatividad',
+      lines: [['PIENSA', 0], ['DISTINTO.', 0], ['CREA SIN', 1], ['BLOQUEOS.', 1]],
+      dice: ['<em>27</em> técnicas.', '4 fases del pensamiento creativo. Tira el dado y empieza.'],
+      plan: ['Tu idea, <em>hecha plan.</em>', 'Escribe un reto. Recibe 4 fases e ideas rápidas con IA.'],
+      reto: ['¿Te <em>animas?</em>', 'Un reto al azar, con condición sorpresa. En español e inglés.'],
+      end: ['Break the <br>block.', 'Laboratorio de creatividad. Una técnica, una idea, hoy.', 'Rompe tu bloqueo →'],
+    },
+    en: {
+      hook: 'Stuck?', hookSub: 'It happens to everyone.',
+      eyebrow: 'Creativity lab',
+      lines: [['THINK', 0], ['DIFFERENT.', 0], ['CREATE', 1], ['WITHOUT', 1], ['BLOCKS.', 1]],
+      dice: ['<em>27</em> techniques.', '4 phases of creative thinking. Roll the dice and start.'],
+      plan: ['Your idea, <em>made a plan.</em>', 'Type a challenge. Get 4 phases and quick ideas with AI.'],
+      reto: ['Up <em>for it?</em>', 'A random challenge with a surprise twist. In Spanish and English.'],
+      end: ['Break the <br>block.', 'Creativity lab. One technique, one idea, today.', 'Break your block →'],
+    },
+  }[LANG];
+
+  // PRNG determinista para que cada render caiga igual
+  function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const R = rng(2894);
+
+  /* ---------- hook + muro ---------- */
+  document.getElementById('hook').innerHTML = T.hook + '<small>' + T.hookSub + '</small>';
+  const wall = document.getElementById('wall');
+  const BW = 180, BH = 90, bricks = [];
+  for (let r = 0; r < Math.ceil(H / BH); r++) {
+    const off = r % 2 ? -BW / 2 : 0;
+    for (let c = 0; c <= Math.ceil(W / BW); c++) {
+      const b = document.createElement('div');
+      b.className = 'brick';
+      b.style.cssText = 'left:' + (off + c * BW) + 'px;top:' + (r * BH) + 'px;width:' + BW + 'px;height:' + BH + 'px';
+      b.innerHTML = '<i></i>';
+      wall.appendChild(b);
+      bricks.push({ el: b, r, c, d: R(), vx: (R() - .5) * 420, rot: (R() - .5) * 140, shake: (R() - .5) });
+    }
+  }
+
+  /* ---------- titular ---------- */
+  const head = document.getElementById('head');
+  head.innerHTML = '<div class="eyebrow">' + T.eyebrow + '</div><div class="hl">' +
+    T.lines.map(([t, a]) => '<span class="l"><span class="' + (a ? 'acc' : '') + '">' + t + '</span></span>').join('') + '</div>';
+
+  /* ---------- paneles con clip ---------- */
+  const CARD_TOP = FMT === '4x5' ? 470 : 400;
+  const CLIPS = {
+    dice: { dir: 'dice-' + LANG, n: { es: 283, en: 281 }[LANG], segs: [[2.2, 3.4, 1.3], [3.4, 5.6, 2.2], [5.6, 6.9, 1.5]] },
+    plan: { dir: 'plan-' + LANG, n: 529, segs: [[3.0, 8.5, 1.8], [8.6, 11.6, 1.2], [11.9, 13.5, 1.6], [15.3, 16.6, 1.3]] },
+    reto: { dir: 'reto-' + LANG, n: { es: 270, en: 268 }[LANG], segs: [[2.2, 5.6, 3.4]] },
+  };
+  Object.values(CLIPS).forEach((c) => { c.total = c.segs.reduce((a, s) => a + s[2], 0); });
+
+  function buildPanel(id, key, copy, extra) {
+    const p = document.getElementById(id);
+    p.innerHTML = '<div class="cap"><h2>' + copy[0] + '</h2><p>' + copy[1] + '</p></div>' +
+      '<div class="card" style="top:' + CARD_TOP + 'px"><img alt=""></div>' + (extra || '');
+    return p;
+  }
+  const chipsHTML = '<div class="chips" style="left:72px; top:' + (CARD_TOP + 520) + 'px"><span class="chip on" id="chip-es">ES</span><span class="chip" id="chip-en">EN</span></div>';
+  const pDice = buildPanel('p-dice', 'dice', T.dice);
+  const pPlan = buildPanel('p-plan', 'plan', T.plan);
+  const pReto = buildPanel('p-reto', 'reto', T.reto, chipsHTML);
+  const imgs = { dice: pDice.querySelector('img'), plan: pPlan.querySelector('img'), reto: pReto.querySelector('img') };
+  const SRC = (c, f) => '/promo/clips/' + c.dir + '/' + String(f).padStart(4, '0') + '.jpg';
+
+  // tiempo del clip (s) para un tiempo local de panel
+  function clipTime(c, local) {
+    let acc = 0;
+    for (const [a, b, d] of c.segs) {
+      if (local <= acc + d) return a + (b - a) * Math.max(0, (local - acc) / d);
+      acc += d;
+    }
+    const last = c.segs[c.segs.length - 1];
+    return last[1];
+  }
+
+  /* ---------- cierre ---------- */
+  document.getElementById('end').innerHTML =
+    '<div class="mark">2894_</div><div class="big">' + T.end[0] + '</div><div class="sub">' + T.end[1] + '</div>' +
+    '<div class="tag">Discover. Apply. Grow.</div><div class="cta">' + T.end[2] + '</div>' + (URLTXT ? '<div class="url">' + URLTXT + '</div>' : '');
+  if (!URLTXT) document.querySelector('#end .cta').style.bottom = '72px';
+
+  /* ---------- timeline ---------- */
+  const S = { wall: 2.0, fall: 2.0, headIn: 2.2, headOut: 5.2, dice: 5.4, plan: 10.4, reto: 16.3, end: 19.7, total: 24.0 };
+  const tl = gsap.timeline({ paused: true });
+  gsap.set('#head', { opacity: 0 });
+
+  // 0–2: temblor del muro
+  tl.fromTo('#wall', { x: 0, y: 0 }, { x: 0, y: 0, duration: .01 }, 0);
+  for (let i = 0; i < 14; i++) {
+    const a = 0.9 + i * 0.075;
+    tl.to('#wall', { x: (i % 2 ? 1 : -1) * (3 + i * 0.7), y: (i % 3 - 1) * (2 + i * .4), duration: 0.04, ease: 'none' }, a);
+  }
+  tl.to('#wall', { x: 0, y: 0, duration: .05 }, 2.0);
+  tl.fromTo('#hook', { scale: 0.96, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: 'back.out(2)' }, 0.15);
+  tl.to('#hook', { opacity: 0, scale: 1.06, duration: .2, ease: 'power2.in' }, 1.95);
+
+  // 2–3.8: los ladrillos caen y revelan el titular
+  tl.fromTo('#head', { opacity: 0 }, { opacity: 1, duration: .01 }, S.headIn - .05);
+  bricks.forEach((b) => {
+    const start = S.fall + b.d * 0.7 + (b.r / 14) * 0.15;
+    tl.fromTo(b.el, { y: 0, x: 0, rotation: 0, opacity: 1 },
+      { y: H + 400, x: b.vx, rotation: b.rot, opacity: 0, duration: 1.05 + b.d * 0.4, ease: 'power2.in', immediateRender: false }, start);
+  });
+  const lines = head.querySelectorAll('.hl .l > span');
+  tl.fromTo(lines, { yPercent: 105 }, { yPercent: 0, duration: .6, ease: 'power3.out', stagger: .09 }, S.headIn + .35);
+  tl.fromTo('#head .eyebrow', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .5 }, S.headIn + .3);
+  tl.to('#head', { opacity: 0, y: -40, duration: .35, ease: 'power2.in' }, S.headOut - .1);
+
+  // paneles con clip
+  function panelIn(sel, t0, t1) {
+    tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.out', immediateRender: false }, t0);
+    tl.fromTo(sel + ' .cap h2', { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out', immediateRender: false }, t0 + .05);
+    tl.fromTo(sel + ' .cap p', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out', immediateRender: false }, t0 + .2);
+    tl.fromTo(sel + ' .card', { y: 90, opacity: 0, scale: .96 }, { y: 0, opacity: 1, scale: 1, duration: .6, ease: 'power3.out', immediateRender: false }, t0 + .1);
+    tl.to(sel, { opacity: 0, duration: .25, ease: 'power2.in' }, t1 - .25);
+  }
+  gsap.set(['#p-dice', '#p-plan', '#p-reto', '#end'], { opacity: 0 });
+  panelIn('#p-dice', S.dice, S.plan);
+  panelIn('#p-plan', S.plan, S.reto);
+  panelIn('#p-reto', S.reto, S.end);
+  // chip ES → EN a mitad del reto
+  tl.fromTo('#p-reto .chips', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .4, immediateRender: false }, S.reto + .5);
+  tl.add(() => {}, S.reto + 1.6);
+  const swapAt = S.reto + 1.7;
+
+  // cierre
+  tl.fromTo('#end', { opacity: 0 }, { opacity: 1, duration: .35, immediateRender: false }, S.end - .05);
+  tl.fromTo('#end .mark', { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: .4, immediateRender: false }, S.end + .1);
+  tl.fromTo('#end .big', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out', immediateRender: false }, S.end + .2);
+  tl.fromTo('#end .sub', { opacity: 0, y: 24 }, { opacity: 0.92, y: 0, duration: .5, immediateRender: false }, S.end + .6);
+  tl.fromTo('#end .cta', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: .5, immediateRender: false }, S.end + 1.0);
+  tl.fromTo('#end .tag', { opacity: 0 }, { opacity: 0.85, duration: .5, immediateRender: false }, S.end + 1.2);
+  tl.fromTo('#end .url', { opacity: 0 }, { opacity: 0.9, duration: .5, immediateRender: false }, S.end + 1.3);
+
+  window.TOTAL = S.total;
+  window.FPS = FPS;
+
+  // renderAt: coloca todo en el instante t y espera a que el fotograma del clip esté decodificado
+  window.renderAt = async function (t) {
+    tl.time(t, false);
+    const jobs = [];
+    [['dice', S.dice, S.plan], ['plan', S.plan, S.reto], ['reto', S.reto, S.end]].forEach(([k, a, b]) => {
+      if (t < a - 0.05 || t > b) return;
+      const c = CLIPS[k];
+      const ct = clipTime(c, Math.max(0, t - a - 0.2));
+      const f = Math.min(c.n, Math.max(1, Math.floor(ct * FPS) + 1));
+      const im = imgs[k];
+      const src = SRC(c, f);
+      if (im.dataset.src !== src) { im.dataset.src = src; im.src = src; jobs.push(im.decode().catch(() => {})); }
+    });
+    const on = t >= swapAt;
+    document.getElementById('chip-es').classList.toggle('on', !on);
+    document.getElementById('chip-en').classList.toggle('on', on);
+    await Promise.all(jobs);
+  };
+  document.fonts.ready.then(() => { window.READY = true; });
+})();
+</script>
+</body>
+</html>
