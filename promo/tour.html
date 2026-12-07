@@ -46,7 +46,6 @@
     { dir: 't-incu',     n: 281, segs: PHASE_SEGS, cam: 'phaseB' },
     { dir: 't-dice',     n: 256, segs: [[2.6, 6.0, 2.8]], cam: 'phaseC' },
     { dir: 't-impl',     n: 262, segs: PHASE_SEGS, cam: 'phaseD' },
-    { dir: 't-refs',     n: 299, segs: [[4.4, 7.6, 2.6]] },
     { dir: 't-plan',     n: 407, segs: [[4.6, 8.6, 1.1], [9.0, 10.6, 0.5], [10.8, 13.4, 3.4]] },
   ];
   const GAP = 0;
@@ -95,8 +94,6 @@
     move(n, -.15, { scale: 1.06, x, y: 30, rotationY: ry, duration: .8, ease: 'power3.inOut' });
     move(n, .65,  { scale: sc, y, rotationY: ry2, duration: Math.max(1.4, SHOTS.find((z) => z.dir === n).dur - .85), ease: 'power1.inOut' });
   });
-  move('t-refs', -.15, { scale: 1.02, x: -40, y: 0, rotationY: 5, duration: .8, ease: 'power3.inOut' });         // referencias: plano abierto
-  move('t-refs', .65,  { x: 40, rotationY: -2, duration: 1.8, ease: 'none' });
   move('t-plan', -.15, { scale: 1.26, x: 190, y: -70, rotationY: 0, duration: .8, ease: 'power3.inOut' });       // idea: acerca al campo de texto
   move('t-plan', 1.5,  { scale: 1.08, x: 140, y: 40, duration: .9, ease: 'power3.inOut' });                      // plan: abre para ver las 4 fases
   move('t-plan', 2.4,  { scale: 1.14, x: 120, y: 90, duration: 1.4, ease: 'power1.inOut' });
