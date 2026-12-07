@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Break the Block — recorrido 16:9</title>
+<link rel="stylesheet" href="/Creativity-site 2/styles/tokens.css">
+<style>
+  /* 1920x1080, sin textos: el sitio dentro de una ventana de navegador que la "cámara" recorre.
+     Nada anima por CSS; todo lo coloca window.renderAt(t). */
+  html, body { margin: 0; background: var(--color-cloud-white); }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--color-cloud-white); perspective: 2200px; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); }
+  #win { position: absolute; left: 200px; top: 92px; width: 1520px; height: 895px; border-radius: 20px; overflow: hidden; background: #fff;
+         box-shadow: 0 40px 120px rgba(10, 70, 255, .20), 0 8px 24px rgba(11, 11, 13, .08); border: 1px solid var(--color-soft-gray); transform-origin: 50% 50%; }
+  .bar { height: 40px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #fff; border-bottom: 1px solid var(--color-soft-gray); }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; background: var(--color-soft-gray); }
+  .bar b { margin-left: auto; margin-right: auto; width: 420px; height: 22px; border-radius: 8px; background: var(--color-cloud-white); border: 1px solid var(--color-soft-gray); }
+  #content { position: relative; width: 1520px; height: 855px; overflow: hidden; background: var(--color-cloud-white); }
+  #content img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; display: block; box-shadow: 0 -20px 40px rgba(11,11,13,.06); }
+  #fade { position: absolute; inset: 0; background: var(--color-cloud-white); opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="b1" style="left:-220px; top:-200px; width:760px; height:760px; background: rgba(125,183,255,.45);"></div>
+  <div class="blob" id="b2" style="right:-260px; bottom:-260px; width:820px; height:820px; background: rgba(10,70,255,.22);"></div>
+  <div class="blob" id="b3" style="right:280px; top:-320px; width:520px; height:520px; background: rgba(125,183,255,.30);"></div>
+  <div id="win">
+    <div class="bar"><i></i><i></i><i></i><b></b></div>
+    <div id="content"></div>
+  </div>
+  <div id="fade"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+(function () {
+  const FPS = 30, TOTAL = 15;
+  // cada tramo: [inicio, fin] en el video; segs = [desdeClip, hastaClip, duraciónEnVideo]
+  const SHOTS = [
+    { dir: 't-hero',     n: 204, at: 0.0,  segs: [[2.2, 5.6, 2.7]] },
+    { dir: 't-ideacion', n: 143, at: 2.6,  segs: [[1.4, 4.6, 2.4]] },
+    { dir: 't-dice',     n: 256, at: 4.9,  segs: [[2.6, 6.0, 2.8]] },
+    { dir: 't-refs',     n: 299, at: 7.6,  segs: [[4.4, 7.6, 2.6]] },
+    { dir: 't-plan',     n: 407, at: 10.1, segs: [[4.6, 8.6, 1.1], [9.0, 10.6, 0.5], [10.8, 13.4, 3.4]] },
+  ];
+  SHOTS.forEach((s) => { s.dur = s.segs.reduce((a, x) => a + x[2], 0); s.end = s.at + s.dur; });
+
+  const content = document.getElementById('content');
+  SHOTS.forEach((s) => { s.img = document.createElement('img'); s.img.alt = ''; content.appendChild(s.img); });
+
+  function clipTime(s, local) {
+    let acc = 0;
+    for (const [a, b, d] of s.segs) {
+      if (local <= acc + d) return a + (b - a) * Math.max(0, (local - acc) / d);
+      acc += d;
+    }
+    return s.segs[s.segs.length - 1][1];
+  }
+
+  const tl = gsap.timeline({ paused: true });
+  const XF = 0.5; // transición entre planos: el siguiente sube como un scroll del sitio
+
+  SHOTS.forEach((s, i) => {
+    if (i === 0) { tl.set(s.img, { opacity: 1, yPercent: 0 }, 0); return; }
+    const prev = SHOTS[i - 1];
+    tl.fromTo(s.img, { opacity: 1, yPercent: 100 }, { yPercent: 0, duration: XF, ease: 'power3.inOut' }, s.at);
+    tl.fromTo(prev.img, { yPercent: 0 }, { yPercent: -28, duration: XF, ease: 'power3.inOut', immediateRender: false }, s.at);
+    tl.set(prev.img, { opacity: 0 }, s.at + XF + 0.02);
+  });
+
+  // cámara: cada tramo tiene su propio encuadre; los cambios van con easing para que el corte "viaje"
+  const win = '#win';
+  gsap.set(win, { scale: 1.14, rotationX: 10, y: 60, x: 0, rotationY: 0 });
+  tl.to(win, { scale: 1.0, rotationX: 0, y: 0, duration: 2.4, ease: 'power3.out' }, 0);                         // inicio: la ventana se endereza
+  tl.to(win, { scale: 1.22, x: 250, y: 40, rotationY: 4, duration: .8, ease: 'power3.inOut' }, 2.45);        // ideación: acerca al deslizador
+  tl.to(win, { x: 210, y: 20, duration: 1.7, ease: 'none' }, 3.25);
+  tl.to(win, { scale: 1.06, x: 0, y: 30, rotationY: -5, duration: .8, ease: 'power3.inOut' }, 4.75);          // dado: rejilla completa
+  tl.to(win, { scale: 1.16, y: 70, rotationY: -2, duration: 2.0, ease: 'power1.inOut' }, 5.55);
+  tl.to(win, { scale: 1.02, x: -40, y: 0, rotationY: 5, duration: .8, ease: 'power3.inOut' }, 7.45);          // referencias: plano abierto
+  tl.to(win, { x: 40, rotationY: -2, duration: 1.8, ease: 'none' }, 8.25);
+  tl.to(win, { scale: 1.26, x: 190, y: -70, rotationY: 0, duration: .8, ease: 'power3.inOut' }, 9.95);         // idea: acerca al campo de texto
+  tl.to(win, { scale: 1.08, x: 140, y: 40, duration: .9, ease: 'power3.inOut' }, 11.6);                       // plan: abre para ver las 4 fases
+  tl.to(win, { scale: 1.14, x: 120, y: 90, duration: 1.4, ease: 'power1.inOut' }, 12.5);
+  tl.to(win, { scale: .94, x: 0, y: 0, rotationX: 4, duration: 1.2, ease: 'power2.inOut' }, 13.8);            // cierre: se aleja
+  tl.fromTo('#fade', { opacity: 0 }, { opacity: 1, duration: .45, ease: 'power2.in' }, TOTAL - .45);
+
+  // fondo vivo
+  tl.fromTo('#b1', { x: 0, y: 0 }, { x: 260, y: 140, duration: TOTAL, ease: 'sine.inOut' }, 0);
+  tl.fromTo('#b2', { x: 0, y: 0 }, { x: -300, y: -120, duration: TOTAL, ease: 'sine.inOut' }, 0);
+  tl.fromTo('#b3', { x: 0, y: 0 }, { x: -420, y: 180, duration: TOTAL, ease: 'sine.inOut' }, 0);
+
+  const SRC = (s, f) => '/promo/tour-frames/' + s.dir + '/' + String(f).padStart(4, '0') + '.jpg';
+  window.TOTAL = TOTAL;
+  window.FPS = FPS;
+  window.renderAt = async function (t) {
+    tl.time(t, false);
+    const jobs = [];
+    SHOTS.forEach((s, i) => {
+      const next = SHOTS[i + 1];
+      const until = next ? next.at + XF + 0.05 : TOTAL;
+      if (t < s.at - 0.05 || t > until) return;
+      const f = Math.min(s.n, Math.max(1, Math.floor(clipTime(s, Math.max(0, t - s.at)) * FPS) + 1));
+      const src = SRC(s, f);
+      if (s.img.dataset.src !== src) { s.img.dataset.src = src; s.img.src = src; jobs.push(s.img.decode().catch(() => {})); }
+    });
+    await Promise.all(jobs);
+  };
+  window.READY = true;
+})();
+</script>
+</body>
+</html>
