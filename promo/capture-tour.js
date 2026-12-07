@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 const OUT = process.argv[2];
+const ONLY = process.argv[3] ? process.argv[3].split(',') : null; // grabar sólo estos planos
 const BASE = 'http://127.0.0.1:8911/index.html';
 const VW = 1600, VH = 900;
 
@@ -25,6 +26,7 @@ const MOCK = {
 };
 
 async function record(name, fn) {
+  if (ONLY && !ONLY.includes(name)) return;
   const dir = path.join(OUT, name);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
@@ -91,4 +93,13 @@ async function record(name, fn) {
     await page.click('.hero-plan__send');
     await page.waitForTimeout(4600);
   });
+  // las otras tres fases: rejilla de técnicas + dado
+  for (const [name, scene] of [['t-prep', 'preparacion'], ['t-incu', 'incubacion'], ['t-impl', 'implementacion']]) {
+    await record(name, async (page) => {
+      await page.goto(BASE + '#' + scene);
+      await page.waitForTimeout(2800);
+      await page.click('#' + scene + ' .dice-btn');
+      await page.waitForTimeout(4600);
+    });
+  }
 })().catch((e) => { console.error('CAPTURE FAILED', e); process.exit(1); });
